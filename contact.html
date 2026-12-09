@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — DevSotic | Software Development Company</title>
+  <meta name="description"
+    content="Get in touch with DevSotic. Start your custom software, web, mobile, or AI project. Contact via Email, WhatsApp or visit our location.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/favicon.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome & Devicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Contact Page Specific Styles */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: 0 16px 40px var(--shadow);
+    }
+
+    .info-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-subtitle {
+      font-size: 0.92rem;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .channel-box {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.05rem 1.25rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.35s ease;
+    }
+
+    .channel-box:hover {
+      border-color: var(--border2);
+      transform: translateX(6px);
+      box-shadow: 0 8px 24px rgba(255, 0, 122, 0.12);
+    }
+
+    .chan-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .ico-wa {
+      background: rgba(37, 211, 102, 0.12);
+      color: var(--whatsapp);
+    }
+
+    .ico-em {
+      background: rgba(255, 0, 122, 0.12);
+      color: var(--pink);
+    }
+
+    .ico-ph {
+      background: rgba(138, 43, 226, 0.12);
+      color: var(--purple);
+    }
+
+    .ico-loc {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--cyan);
+    }
+
+    .chan-text small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text3);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .chan-text strong {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .chan-arrow {
+      margin-left: auto;
+      color: var(--text3);
+      font-size: 0.85rem;
+      transition: transform 0.3s;
+    }
+
+    .channel-box:hover .chan-arrow {
+      transform: translateX(4px);
+      color: var(--pink);
+    }
+
+    /* Business Hours */
+    .hours-box {
+      padding: 1.25rem;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .hours-box h5 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .hours-box p {
+      font-size: 0.82rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* Form Container */
+    .contact-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 16px 40px var(--shadow);
+    }
+
+    .form-head h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-head p {
+      font-size: 0.88rem;
+      color: var(--text3);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1.05rem;
+      background: var(--inp-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 0, 122, 0.12);
+    }
+
+    .form-group textarea {
+      height: 125px;
+      resize: vertical;
+    }
+
+    .btn-action-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-submit-main {
+      flex: 1;
+      min-width: 200px;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      padding: 0.95rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 22px rgba(255, 0, 122, 0.35);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-submit-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 0, 122, 0.5);
+    }
+
+    .btn-submit-wa {
+      flex: 1;
+      min-width: 200px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 0.95rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 22px rgba(37, 211, 102, 0.35);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-submit-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    .form-success-alert {
+      display: none;
+      margin-top: 1.1rem;
+      background: rgba(40, 200, 65, 0.1);
+      border: 1px solid rgba(40, 200, 65, 0.3);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      color: #28C840;
+      font-size: 0.9rem;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAP SECTION
+    ═══════════════════════════════════════════ */
+    .map-section {
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px var(--shadow);
+    }
+
+    .map-header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--card2);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .map-header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .map-pin-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .map-header h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .map-header p {
+      font-size: 0.82rem;
+      color: var(--text3);
+    }
+
+    .map-iframe-container {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    .map-iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .contact-form-card {
+        padding: 1.6rem 1.15rem;
+        border-radius: 20px;
+      }
+
+      .contact-info-card {
+        padding: 1.6rem 1.15rem;
+        border-radius: 20px;
+      }
+
+      .map-iframe-container {
+        height: 280px;
+      }
+
+      .map-header {
+        padding: 1.2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .channel-box {
+        padding: 0.9rem 1rem;
+      }
+
+      .chan-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-wrap">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-img-wrap">
+          <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-title">DevSotic</span>
+          <span class="brand-tagline">Ideas → Code → Impact</span>
+        </div>
+      </a>
+
+      <!-- Multi-page Links -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="has-drop">
+          <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="drop-menu">
+            <li><a href="services.html#web"><i class="fas fa-globe"></i>Web Development</a></li>
+            <li><a href="services.html#mobile"><i class="fas fa-mobile-alt"></i>Mobile Apps</a></li>
+            <li><a href="services.html#uiux"><i class="fas fa-palette"></i>UI/UX Design</a></li>
+            <li><a href="services.html#cloud"><i class="fas fa-cloud"></i>Cloud &amp; DevOps</a></li>
+            <li><a href="services.html#ai"><i class="fas fa-robot"></i>AI &amp; ML Solutions</a></li>
+            <li><a href="services.html#security"><i class="fas fa-shield-alt"></i>Cybersecurity</a></li>
+          </ul>
+        </li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html" class="active-link">Contact</a></li>
+      </ul>
+
+      <!-- Right Controls -->
+      <div class="nav-right">
+        <!-- Dark/Light Theme -->
+        <div class="theme-pill">
+          <button class="th-btn on" id="btnDark" onclick="setTheme('dark')" title="Dark Mode"><i
+              class="fas fa-moon"></i></button>
+          <button class="th-btn" id="btnLight" onclick="setTheme('light')" title="Light Mode"><i
+              class="fas fa-sun"></i></button>
+        </div>
+
+        <a href="contact.html" class="btn-nav">Get In Touch <i class="fas fa-arrow-right"></i></a>
+
+        <div class="hamburger" id="ham" onclick="toggleMob()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mob-menu">
+    <ul class="mob-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html" class="active-link"> Contact</a></li>
+      <li><a href="contact.html" class="mob-cta">Start Your Project →</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ═══════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="page-badge" data-aos="fade-up"><i class="fas fa-envelope-open-text"></i> Contact Us</div>
+        <h1 class="page-title" data-aos="fade-up" data-aos-delay="100">
+          Let’s Build Something <span class="grad">Extraordinary</span>
+        </h1>
+        <p class="page-desc" data-aos="fade-up" data-aos-delay="200">
+          Have a project idea, question, or need a technical consultation? We are here to help turn your ideas into
+          high-impact software.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       CONTACT SECTION (FORM & DETAILS)
+  ═══════════════════════════════════ -->
+    <section>
+      <div class="wrap">
+        <div class="contact-layout">
+
+          <!-- Left: Contact Details -->
+          <div class="contact-info-card" data-aos="fade-right">
+            <h3 class="info-title">Reach Out to Us</h3>
+            <p class="info-subtitle">Choose the channel most convenient for you. Our technical advisors typically
+              respond within 24 hours.</p>
+
+            <div class="contact-channels">
+              <a href="https://wa.me/918368358298?text=Hi%20DevSotic!%20I'm%20interested%20in%20software%20development%20services."
+                target="_blank" class="channel-box">
+                <div class="chan-icon ico-wa"><i class="fab fa-whatsapp"></i></div>
+                <div class="chan-text">
+                  <small>Chat on WhatsApp</small>
+                  <strong>+91 83683 58298</strong>
+                </div>
+                <i class="fas fa-chevron-right chan-arrow"></i>
+              </a>
+
+              <a href="mailto:devsotic@gmail.com" class="channel-box">
+                <div class="chan-icon ico-em"><i class="fas fa-envelope"></i></div>
+                <div class="chan-text">
+                  <small>Email Us</small>
+                  <strong>devsotic@gmail.com</strong>
+                </div>
+                <i class="fas fa-chevron-right chan-arrow"></i>
+              </a>
+
+              <a href="tel:+918368358298" class="channel-box">
+                <div class="chan-icon ico-ph"><i class="fas fa-phone-alt"></i></div>
+                <div class="chan-text">
+                  <small>Call Us</small>
+                  <strong>+91 83683 58298</strong>
+                </div>
+                <i class="fas fa-chevron-right chan-arrow"></i>
+              </a>
+
+              <div class="channel-box">
+                <div class="chan-icon ico-loc"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="chan-text">
+                  <small>Headquarters</small>
+                  <strong>Tech Park, New Delhi, India</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="hours-box">
+              <h5><i class="far fa-clock" style="color:var(--pink);"></i> Working Hours</h5>
+              <p>Monday – Saturday: 10:30 AM – 6:30 PM (IST)<br>Sunday: Emergency technical support only</p>
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <div class="contact-form-card" data-aos="fade-left">
+            <div class="form-head">
+              <h3>Send Us a Message</h3>
+              <p>Fill in the details below and we'll get back to you within 24 hours.</p>
+            </div>
+
+            <form id="contactPageForm" onsubmit="handleFormSubmit(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fName">First Name *</label>
+                  <input type="text" id="fName" name="firstName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="lName">Last Name *</label>
+                  <input type="text" id="lName" name="lastName" placeholder="Name Last" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" placeholder="Your@company.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">WhatsApp / Phone</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+91 83683 58298">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="service">Service Required *</label>
+                  <select id="service" name="service" required>
+                    <option value="" disabled selected>Select a service...</option>
+                    <option value="Custom Web Development">Web Development</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="UI/UX Product Design">UI/UX Design</option>
+                    <option value="Cloud & DevOps Infrastructure">Cloud &amp; DevOps</option>
+                    <option value="AI & Machine Learning">AI &amp; ML Solutions</option>
+                    <option value="E-Commerce Website">E-Commerce Website</option>
+                    <option value="Google Ads">Google Ads</option>
+                    <option value="Meta Ads">Meta Ads</option>
+                    <option value="SEO Services">SEO Services</option>
+                    <option value="Website Maintenance">Website Maintenance</option>
+                    <option value="Hosting">Hosing</option>
+                    <option value="Hospital Management Software">Hospital Management Software</option>
+                    <option value="School Management Software">School Management Software</option>
+                    <option value="Restaurant Websites">Restaurant Websites</option>
+                    <option value="Other / Multiple">Other / Multiple</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="budget">Budget Range</label>
+                  <select id="budget" name="budget">
+                    <option value="" disabled selected>Select budget range...</option>
+                    <option value="Under ₹20,000">Under ₹ 20,000</option>
+                    <option value="₹20,000 - ₹40,000">₹ 20,000 – ₹40,000</option>
+                    <option value="₹40,000 - ₹80,000">₹ 40,000 – ₹80,000</option>
+                    <option value="₹1,00,000+">₹ 1,00,000+</option>
+                    <option value="Let's discuss">Let's discuss</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Project Description *</label>
+                <textarea id="message" name="message"
+                  placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
+                  required></textarea>
+              </div>
+
+              <div class="btn-action-row">
+                <button type="submit" class="btn-submit-main" id="emailBtn" style="width:100%;">
+                  <span>Send Message</span>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+
+              <div class="form-success-alert" id="formSuccess">
+                <i class="fas fa-check-circle" style="font-size:1.3rem;"></i>
+                <div>
+                  <strong>Thank you! Your inquiry has been processed.</strong>
+                  <p style="font-size:0.8rem; margin-top:2px; color:inherit;">Our technical team will review your
+                    requirements and respond shortly.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       LOCATION & LIVE MAP SECTION
+  ═══════════════════════════════════ -->
+    <section class="map-section">
+      <div class="wrap">
+        <div class="s-hdr" data-aos="fade-up">
+          <div class="s-badge"><i class="fas fa-map-marked-alt"></i> Find Us</div>
+          <h2 class="s-title">Our Office <span class="grad">Location</span></h2>
+          <p class="s-sub">Visit our software development office or connect with our remote engineering teams worldwide.
+          </p>
+        </div>
+
+        <div class="map-card" data-aos="zoom-in">
+          <div class="map-header">
+            <div class="map-header-left">
+              <div class="map-pin-icon"><i class="fas fa-building"></i></div>
+              <div>
+                <h4>DevSotic Technology Hub</h4>
+                <p>Dwarka Mor, New Delhi, Delhi, India</p>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Cyber+City+Gurugram" target="_blank" class="btn-ghost"
+              style="padding:0.5rem 1.2rem; font-size:0.85rem;">
+              Open in Google Maps <i class="fas fa-external-link-alt"></i>
+            </a>
+          </div>
+
+          <div class="map-iframe-container">
+            <!-- Google Maps Interactive Embed -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d14008.788110259036!2d77.02321995374314!3d28.623856446016898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sDwarka%20Mor%2C%20New%20Delhi!5e0!3m2!1sen!2sin!4v1792164716438!5m2!1sen!2sin"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo" style="margin-bottom:.8rem">
+          <div class="logo-img-wrap">
+            <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+          </div>
+          <div class="logo-text-group">
+            <span class="brand-title">DevSotic</span>
+            <span class="brand-tagline">Ideas → Code → Impact</span>
+          </div>
+        </a>
+        <p>A premium software development company crafting digital products that drive growth and leave a lasting impact
+          on the world.</p>
+        <div class="ft-socials">
+          <a href="https://x.com/DevSotic" class="soc-lnk" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/dev-sotic-b5485a444/" class="soc-lnk" title="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://github.com/RajaWithCode/" class="soc-lnk" title="GitHub"><i class="fab fa-github"></i></a> -->
+          <a href="https://www.instagram.com/devsotic/" class="soc-lnk" title="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918368358298" class="soc-lnk" title="WhatsApp" target="_blank"><i
+              class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Pages</h4>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="pricing.html">Pricing Plans</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul class="ft-links">
+          <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#mobile">Mobile Apps</a></li>
+          <li><a href="services.html#uiux">UI/UX Design</a></li>
+          <li><a href="services.html#cloud">Cloud &amp; DevOps</a></li>
+          <li><a href="services.html#ai">AI Solutions</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul class="ft-links">
+          <li><a href="mailto:devsotic@gmail.com"><i class="fas fa-envelope"></i> devsotic@gmail.com</a></li>
+          <li><a href="tel:+918368358298"><i class="fas fa-phone"></i> +91 83683 58298</a></li>
+          <li><a href="https://wa.me/918368358298" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:6px;color:var(--text3);font-size:.82rem;margin-top:.3rem">
+            <i class="fas fa-map-marker-alt" style="color:var(--pink);margin-top:2px"></i>
+            New Delhi, India &amp; Remote
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bot">
+      <p>© 2024 DevSotic. All rights reserved. Made with <span style="color:var(--pink)"><i
+            class="ri-poker-hearts-line"></i></span> for innovators</p>
+      <div class="ft-blinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="contact.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp & Back to top -->
+  <a id="whatsappButton" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us!</span>
+  </a>
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /* ── DIRECT NODE.JS & BACKGROUND EMAIL SUBMISSION (Zero Gmail Popups) ── */
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactPageForm');
+      const btn = document.getElementById('emailBtn');
+      const alertBox = document.getElementById('formSuccess');
+
+      const fName = document.getElementById('fName').value.trim();
+      const lName = document.getElementById('lName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const budget = document.getElementById('budget').value;
+      const message = document.getElementById('message').value.trim();
+
+      // Button loading animation
+      btn.innerHTML = '<span>Delivering to devsotic@gmail.com...</span> <i class="fas fa-spinner fa-spin"></i>';
+      btn.disabled = true;
+      alertBox.style.display = 'none';
+
+      const formData = {
+        firstName: fName,
+        lastName: lName,
+        email: email,
+        phone: phone,
+        service: service,
+        budget: budget,
+        message: message
+      };
+
+      let sent = false;
+      let errorMsg = '';
+
+      // Send directly through our DevSotic Node.js Backend API (No FormSubmit, No Gmail popups)
+      const isSameNodeServer = window.location.protocol.startsWith('http') &&
+        (window.location.port === '5000' || (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'));
+      const apiHost = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+        ? window.location.hostname
+        : 'localhost';
+      const apiEndpoint = isSameNodeServer ? '/api/contact' : `http://${apiHost}:5000/api/contact`;
+
+      try {
+        const backendRes = await fetch(apiEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData)
+        });
+        const resData = await backendRes.json();
+        if (backendRes.ok && resData.success) {
+          sent = true;
+        } else {
+          errorMsg = resData.message || 'Server failed to send email.';
+        }
+      } catch (backendErr) {
+        console.error("DevSotic Node backend error:", backendErr);
+        errorMsg = 'Backend server (http://localhost:5000) is not running. Please start "node server.js" in VS Code terminal.';
+      }
+
+      if (sent) {
+        // UI Success Display
+        alertBox.style.display = 'flex';
+        alertBox.style.background = 'rgba(40,200,65,0.1)';
+        alertBox.style.borderColor = 'rgba(40,200,65,0.3)';
+        alertBox.style.color = '#28C840';
+        alertBox.innerHTML = `
+          <i class="fas fa-check-circle" style="font-size:1.35rem; color:#28C840;"></i>
+          <div>
+            <strong style="color:#28C840;">Message Sent Successfully!</strong>
+            <p style="font-size:0.82rem; margin-top:2px; color:inherit;">
+              Your inquiry has been delivered directly via <strong>DevSotic Leads</strong> to <strong>devsotic@gmail.com</strong>.
+            </p>
+          </div>
+        `;
+        btn.innerHTML = '<span>Delivered Directly!</span> <i class="fas fa-check"></i>';
+        btn.style.background = 'linear-gradient(135deg, #28C840, #00A86B)';
+        form.reset();
+
+        setTimeout(() => {
+          btn.innerHTML = '<span>Send Message</span> <i class="fas fa-paper-plane"></i>';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 5000);
+      } else {
+        // UI Error Display
+        alertBox.style.display = 'flex';
+        alertBox.style.background = 'rgba(255,59,48,0.1)';
+        alertBox.style.borderColor = 'rgba(255,59,48,0.35)';
+        alertBox.style.color = '#ff4d4f';
+        alertBox.innerHTML = `
+          <i class="fas fa-exclamation-triangle" style="font-size:1.35rem; color:#ff4d4f;"></i>
+          <div>
+            <strong style="color:#ff4d4f;">Delivery Failed</strong>
+            <p style="font-size:0.82rem; margin-top:2px; color:inherit;">
+              ${errorMsg}
+            </p>
+          </div>
+        `;
+        btn.innerHTML = '<span>Send Message</span> <i class="fas fa-paper-plane"></i>';
+        btn.style.background = '';
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+
+</html>

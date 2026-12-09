@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — DevSotic | Development Software Technology Innovation & Creativity</title>
+  <meta name="description"
+    content="Discover DevSotic: Our mission, engineering values, leadership team, and how we turn ideas into scalable digital products.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/favicon.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* About Specific Layout */
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .story-card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      position: relative;
+      box-shadow: 0 20px 50px var(--shadow);
+    }
+
+    .stat-floating-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--card2);
+      border: 1px solid var(--border2);
+      border-radius: 18px;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 12px 30px rgba(255, 0, 122, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .stat-floating-badge i {
+      font-size: 2rem;
+      color: var(--pink);
+    }
+
+    .stat-floating-badge h4 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .stat-floating-badge span {
+      font-size: 0.75rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Core Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem 1.8rem;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border2);
+      box-shadow: 0 18px 45px rgba(255, 0, 122, 0.14);
+    }
+
+    .value-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 0, 122, 0.08);
+      border: 1px solid rgba(255, 0, 122, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--pink);
+      margin-bottom: 1.3rem;
+      transition: all 0.35s ease;
+    }
+
+    .value-card:hover .value-icon {
+      background: var(--gradient);
+      color: #fff;
+      transform: scale(1.1) rotate(6deg);
+    }
+
+    .value-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .value-card p {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    /* Team Members */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border2);
+      box-shadow: 0 16px 40px rgba(255, 0, 122, 0.12);
+    }
+
+    .team-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 24px rgba(255, 0, 122, 0.3);
+    }
+
+    .team-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-role {
+      font-size: 0.82rem;
+      color: var(--pink);
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .team-bio {
+      font-size: 0.84rem;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .team-socials {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    /* Milestone timeline */
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .milestone-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .milestone-year {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    .milestone-item h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .milestone-item p {
+      font-size: 0.8rem;
+      color: var(--text3);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1024px) {
+      .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .stat-floating-badge {
+        position: static;
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-story-grid {
+        gap: 2rem;
+      }
+
+      .story-card-box {
+        padding: 1.6rem 1.2rem;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .milestone-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-wrap">
+
+      <a href="index.html" class="logo">
+        <div class="logo-img-wrap">
+          <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-title">DevSotic</span>
+          <span class="brand-tagline">Ideas → Code → Impact</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active-link">About Us</a></li>
+        <li class="has-drop">
+          <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="drop-menu">
+            <li><a href="services.html#web"><i class="fas fa-globe"></i>Web Development</a></li>
+            <li><a href="services.html#mobile"><i class="fas fa-mobile-alt"></i>Mobile Apps</a></li>
+            <li><a href="services.html#uiux"><i class="fas fa-palette"></i>UI/UX Design</a></li>
+            <li><a href="services.html#cloud"><i class="fas fa-cloud"></i>Cloud &amp; DevOps</a></li>
+            <li><a href="services.html#ai"><i class="fas fa-robot"></i>AI &amp; ML Solutions</a></li>
+            <li><a href="services.html#security"><i class="fas fa-shield-alt"></i>Cybersecurity</a></li>
+          </ul>
+        </li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="theme-pill">
+          <button class="th-btn on" id="btnDark" onclick="setTheme('dark')" title="Dark Mode"><i
+              class="fas fa-moon"></i></button>
+          <button class="th-btn" id="btnLight" onclick="setTheme('light')" title="Light Mode"><i
+              class="fas fa-sun"></i></button>
+        </div>
+
+        <a href="contact.html" class="btn-nav">Get Free Quote <i class="fas fa-arrow-right"></i></a>
+
+        <div class="hamburger" id="ham" onclick="toggleMob()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mob-menu">
+    <ul class="mob-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active-link">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="mob-cta">Start Your Project →</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ═══════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="page-badge" data-aos="fade-up"><i class="fas fa-users"></i> Who We Are</div>
+        <h1 class="page-title" data-aos="fade-up" data-aos-delay="100">
+          Empowering Visions with <span class="grad">Clean Code</span>
+        </h1>
+        <p class="page-desc" data-aos="fade-up" data-aos-delay="200">
+          DevSotic is a forward-thinking software development company. We bridge the gap between ambitious business
+          ideas and world-class technological execution.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SIGNATURE SHOWCASE (INNOVATIVE MINDS)
+  ═══════════════════════════════════ -->
+    <section class="about-signature-section" data-aos="fade-up">
+      <div class="wrap">
+        <div class="about-signature-card">
+          <div class="about-signature-img">
+            <img src="./images/DevSotic Tech Workspace.png" alt="DevSotic Headquarters & Innovation Lab"
+              onerror="this.src='./images/logo.jpg'">
+          </div>
+          <div class="about-signature-content">
+            <span class="about-sig-tag">ABOUT US</span>
+            <h2 class="about-sig-title">
+              Innovative Minds. <br><span class="grad">Powerful Solutions.</span>
+            </h2>
+            <p class="about-sig-desc">
+              At <strong>DevSotic</strong>, we are a team of passionate developers, designers and problem solvers. We
+              build technology that simplifies life, solves real problems and creates lasting value for our clients.
+            </p>
+            <div class="about-pillars-grid">
+              <div class="pillar-item">
+                <div class="pillar-icon-wrap p-pink">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <span class="pillar-name">Creative Solutions</span>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon-wrap p-purple">
+                  <i class="fas fa-user-friends"></i>
+                </div>
+                <span class="pillar-name">Skilled Team</span>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon-wrap p-indigo">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <span class="pillar-name">Client Focused</span>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon-wrap p-cyan">
+                  <i class="fas fa-headset"></i>
+                </div>
+                <span class="pillar-name">Long-Term Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       STORY & VISION
+  ═══════════════════════════════════ -->
+    <section>
+      <div class="wrap">
+        <div class="about-story-grid">
+          <div data-aos="fade-right">
+            <div class="s-badge">Our Mission</div>
+            <h2 class="s-title" style="text-align:left; margin-bottom:1.2rem;">
+              From Concept to Execution: We Build For <span class="grad">Real Impact</span>
+            </h2>
+            <p style="font-size:0.98rem; color:var(--text2); line-height:1.75; margin-bottom:1.2rem;">
+              At <strong>DevSotic</strong>, we believe every successful digital product starts with a powerful idea. Our
+              mission is encapsulated in our philosophy: <em>Ideas → Code → Impact</em>.
+            </p>
+            <p style="font-size:0.98rem; color:var(--text2); line-height:1.75; margin-bottom:1.8rem;">
+              Whether you are a startup needing an agile MVP, an established firm modernizing legacy systems, or an
+              enterprise scaling cloud architecture, DevSotic provides the engineering firepower, architectural clarity,
+              and design refinement to help you succeed.
+            </p>
+
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              <a href="contact.html" class="btn-primary">Talk to an Architect <i class="fas fa-arrow-right"></i></a>
+              <a href="services.html" class="btn-ghost">Explore Capabilities</a>
+            </div>
+          </div>
+
+          <div class="about-visual" data-aos="fade-left">
+            <div class="story-card-box">
+              <h3
+                style="font-family:'Space Grotesk',sans-serif; font-size:1.3rem; margin-bottom:0.8rem; color:var(--text);">
+                Why Industry Leaders Choose DevSotic
+              </h3>
+              <ul style="display:flex; flex-direction:column; gap:0.9rem; font-size:0.92rem; color:var(--text2);">
+                <li style="display:flex; gap:0.7rem; align-items:flex-start;">
+                  <i class="fas fa-check-circle" style="color:var(--pink); margin-top:3px;"></i>
+                  <span><strong>High-Performance Engineering:</strong> Strict adherence to clean code, modular
+                    architecture, and security benchmarks.</span>
+                </li>
+                <li style="display:flex; gap:0.7rem; align-items:flex-start;">
+                  <i class="fas fa-check-circle" style="color:var(--pink); margin-top:3px;"></i>
+                  <span><strong>Transparent Sprints:</strong> Weekly demos, open Jira/Git logs, and direct access to
+                    senior developers.</span>
+                </li>
+                <li style="display:flex; gap:0.7rem; align-items:flex-start;">
+                  <i class="fas fa-check-circle" style="color:var(--pink); margin-top:3px;"></i>
+                  <span><strong>Complete IP Ownership:</strong> 100% of the code, repositories, and design assets belong
+                    entirely to you from day one.</span>
+                </li>
+              </ul>
+
+              <div class="stat-floating-badge">
+                <i class="fas fa-trophy"></i>
+                <div>
+                  <h4>99.4%</h4>
+                  <span>On-Time Delivery</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="milestone-strip" data-aos="fade-up">
+          <div class="milestone-item">
+            <div class="milestone-year">2019</div>
+            <h5>Foundation</h5>
+            <p>Founded as a boutique software studio focusing on modern web apps.</p>
+          </div>
+          <div class="milestone-item">
+            <div class="milestone-year">2021</div>
+            <h5>Mobile Expansion</h5>
+            <p>Expanded dedicated mobile development and cloud DevOps engineering.</p>
+          </div>
+          <div class="milestone-item">
+            <div class="milestone-year">2023</div>
+            <h5>AI & Automation</h5>
+            <p>Integrated cutting-edge AI models, LLM agents, and SaaS analytics solutions.</p>
+          </div>
+          <div class="milestone-item">
+            <div class="milestone-year">2024+</div>
+            <h5>Global Scale</h5>
+            <p>Over 150+ successful deployments across 8 international markets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       OUR CORE VALUES
+  ═══════════════════════════════════ -->
+    <section style="background:var(--bg2);">
+      <div class="wrap">
+        <div class="s-hdr" data-aos="fade-up">
+          <div class="s-badge"><i class="fas fa-shield-alt"></i> Principles</div>
+          <h2 class="s-title">The Values That <span class="grad">Guide Us</span></h2>
+          <p class="s-sub">We don't cut corners. We treat our clients' software as if it were our own proprietary
+            intellectual property.</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="value-icon"><i class="fas fa-code"></i></div>
+            <h3>Craftsmanship First</h3>
+            <p>We write scalable, readable code with automated testing, CI/CD pipelines, and zero technical debt
+              compromises.</p>
+          </div>
+
+          <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="value-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Velocity with Reliability</h3>
+            <p>Fast sprint execution without breaking things. Rapid prototypes that seamlessly evolve into enterprise
+              production apps.</p>
+          </div>
+
+          <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="value-icon"><i class="fas fa-lock"></i></div>
+            <h3>Uncompromising Security</h3>
+            <p>OWASP security standards, encrypted data transit, and strict role permissions embedded into every backend
+              build.</p>
+          </div>
+
+          <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="value-icon"><i class="fas fa-heart"></i></div>
+            <h3>Long-Term Partnership</h3>
+            <p>Our collaboration doesn't end at deployment. We stand by your product with monitoring, optimization, and
+              scaling support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       TEAM / LEADERSHIP
+  ═══════════════════════════════════ -->
+    <section>
+      <div class="wrap">
+        <div class="s-hdr" data-aos="fade-up">
+          <div class="s-badge"><i class="fas fa-user-astronaut"></i> The Minds</div>
+          <h2 class="s-title">Meet Our <span class="grad">Engineering Leaders</span></h2>
+          <p class="s-sub">Passionate software architects, full-stack engineers, and product designers dedicated to your
+            success.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card" data-aos="zoom-in" data-aos-delay="0">
+            <div class="team-avatar">VK</div>
+            <h4>Vikram Kumar</h4>
+            <div class="team-role">Chief Executive &amp; Architect</div>
+            <p class="team-bio">10+ years architecting enterprise distributed backends and leading high-scale product
+              teams.</p>
+            <div class="team-socials">
+              <a href="#" class="soc-lnk"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-github"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="team-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="team-avatar">AR</div>
+            <h4>Ananya Roy</h4>
+            <div class="team-role">Head of Product Design (UI/UX)</div>
+            <p class="team-bio">Specialist in user behavioral psychology, micro-interactions, and scalable design system
+              frameworks.</p>
+            <div class="team-socials">
+              <a href="#" class="soc-lnk"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-dribbble"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="team-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="team-avatar">SS</div>
+            <h4>Siddharth Sen</h4>
+            <div class="team-role">Lead DevOps &amp; Cloud Specialist</div>
+            <p class="team-bio">AWS &amp; Kubernetes certified engineer ensuring 99.99% uptime and zero-downtime
+              deployment pipelines.</p>
+            <div class="team-socials">
+              <a href="#" class="soc-lnk"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-github"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-docker"></i></a>
+            </div>
+          </div>
+
+          <div class="team-card" data-aos="zoom-in" data-aos-delay="300">
+            <div class="team-avatar">NG</div>
+            <h4>Neha Gupta</h4>
+            <div class="team-role">AI / ML Lead Developer</div>
+            <p class="team-bio">Expert in LLM fine-tuning, automated intelligent workflows, and neural predictive
+              models.</p>
+            <div class="team-socials">
+              <a href="#" class="soc-lnk"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-github"></i></a>
+              <a href="#" class="soc-lnk"><i class="fab fa-python"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo" style="margin-bottom:.8rem">
+          <div class="logo-img-wrap">
+            <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+          </div>
+          <div class="logo-text-group">
+            <span class="brand-title">DevSotic</span>
+            <span class="brand-tagline">Ideas → Code → Impact</span>
+          </div>
+        </a>
+        <p>A premium software development company crafting digital products that drive growth and leave a lasting impact
+          on the world.</p>
+        <div class="ft-socials">
+          <a href="https://x.com/DevSotic" class="soc-lnk" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/dev-sotic-b5485a444/" class="soc-lnk" title="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://github.com/RajaWithCode/" class="soc-lnk" title="GitHub"><i class="fab fa-github"></i></a> -->
+          <a href="https://www.instagram.com/devsotic/" class="soc-lnk" title="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918368358298" class="soc-lnk" title="WhatsApp" target="_blank"><i
+              class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Pages</h4>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="pricing.html">Pricing Plans</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul class="ft-links">
+          <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#mobile">Mobile Apps</a></li>
+          <li><a href="services.html#uiux">UI/UX Design</a></li>
+          <li><a href="services.html#cloud">Cloud &amp; DevOps</a></li>
+          <li><a href="services.html#ai">AI Solutions</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul class="ft-links">
+          <li><a href="mailto:devsotic@gmail.com"><i class="fas fa-envelope"></i> devsotic@gmail.com</a></li>
+          <li><a href="tel:+918368358298"><i class="fas fa-phone"></i> +91 83683 58298</a></li>
+          <li><a href="https://wa.me/918368358298" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:6px;color:var(--text3);font-size:.82rem;margin-top:.3rem">
+            <i class="fas fa-map-marker-alt" style="color:var(--pink);margin-top:2px"></i>
+            New Delhi, India &amp; Remote
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bot">
+      <p>© 2024 DevSotic. All rights reserved. Made with <span style="color:var(--pink)"><i
+            class="ri-poker-hearts-line"></i></span> for innovators</p>
+      <div class="ft-blinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="contact.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp & Back to top -->
+  <a id="whatsappButton" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us!</span>
+  </a>
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,3534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSotic — Ideas → Code → Impact</title>
+  <meta name="description"
+    content="DevSotic is a premium software development company turning innovative ideas into powerful digital solutions.">
+
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/favicon.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome & DevIcons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- DevSotic Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ══════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — THEME SYSTEM
+    ══════════════════════════════════════════════ */
+    :root {
+      --pink: #FF007A;
+      --purple: #8A2BE2;
+      --indigo: #4F46E5;
+      --cyan: #00F2FE;
+      --gradient: linear-gradient(135deg, #FF007A 0%, #8A2BE2 55%, #4F46E5 100%);
+      --gradient2: linear-gradient(135deg, #FF007A 0%, #00F2FE 100%);
+      --grad-text: linear-gradient(135deg, #FF007A 0%, #A855F7 50%, #4F46E5 100%);
+      --whatsapp: #25D366;
+    }
+
+    [data-theme="dark"] {
+      --bg: #050515;
+      --bg2: #0A0A20;
+      --card: #0E0E2C;
+      --card2: #151538;
+      --text: #F8F9FF;
+      --text2: #9D9EBF;
+      --text3: #626388;
+      --border: rgba(255, 255, 255, 0.08);
+      --border2: rgba(255, 0, 122, 0.45);
+      --nav-bg: rgba(5, 5, 21, 0.85);
+      --shadow: rgba(0, 0, 0, 0.65);
+      --inp-bg: #08081B;
+      --tech-bg: #0D0D28;
+      --tech-border: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg2: #FFFFFF;
+      --card: #FFFFFF;
+      --card2: #F1F5F9;
+      --text: #0F172A;
+      --text2: #475569;
+      --text3: #94A3B8;
+      --border: rgba(0, 0, 0, 0.07);
+      --border2: rgba(255, 0, 122, 0.35);
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --shadow: rgba(15, 23, 42, 0.08);
+      --inp-bg: #F8FAFC;
+      --tech-bg: #FFFFFF;
+      --tech-border: rgba(0, 0, 0, 0.06);
+    }
+
+    /* ══════════════════════════════════════════════
+       RESET & BASE
+    ══════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .35s ease, color .35s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ══════════════════════════════════════════════
+       NAVBAR (Clean SaaS Style)
+    ══════════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #navbar.scrolled {
+      box-shadow: 0 10px 30px var(--shadow);
+      padding: 2px 0;
+    }
+
+    .nav-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    /* Logo Image & Branding */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+    }
+
+    .logo-img-wrap {
+      height: 42px;
+      display: flex;
+      font-size: 20px;
+      align-items: center;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 3px 6px;
+      box-shadow: 0 4px 14px rgba(255, 0, 122, 0.18);
+    }
+
+    .logo-img-wrap img {
+      height: 100%;
+      width: 100%;
+      /* object-fit: contain; */
+    }
+
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-tagline {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text3);
+      text-transform: uppercase;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .2rem;
+    }
+
+    .nav-links>li {
+      position: relative;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: .45rem .9rem;
+      border-radius: 8px;
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text2);
+      transition: color .25s, background .25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 60%;
+      height: 2px;
+      background: var(--gradient);
+      border-radius: 2px;
+      transition: transform .3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--border);
+    }
+
+    .nav-links a:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .nav-links .active-link {
+      color: var(--pink) !important;
+    }
+
+    /* Dropdown */
+    .has-drop .drop-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .5rem;
+      min-width: 210px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all .3s ease;
+      box-shadow: 0 24px 60px var(--shadow);
+    }
+
+    .has-drop:hover .drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .drop-menu li a {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .55rem .9rem;
+      border-radius: 8px;
+      font-size: .82rem;
+      color: var(--text2);
+    }
+
+    .drop-menu li a i {
+      width: 16px;
+      color: var(--pink);
+      font-size: .85rem;
+    }
+
+    .drop-menu li a:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .drop-menu li a:hover::after {
+      display: none;
+    }
+
+    /* Nav right */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .theme-pill {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 3px;
+      transition: border-color .3s;
+    }
+
+    .theme-pill:hover {
+      border-color: var(--pink);
+    }
+
+    .th-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .3s;
+    }
+
+    .th-btn.on {
+      background: var(--gradient);
+      color: #fff;
+    }
+
+    .btn-nav {
+      background: var(--gradient);
+      color: #fff;
+      padding: .55rem 1.3rem;
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 20px rgba(255, 0, 128, .3);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 0, 128, .5);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* Mobile Menu */
+    #mob-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      z-index: 9998;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem 1.5rem;
+    }
+
+    #mob-menu.open {
+      display: block;
+    }
+
+    .mob-links {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .mob-links a {
+      display: block;
+      padding: .7rem 1rem;
+      font-size: .95rem;
+      color: var(--text2);
+      border-radius: 8px;
+      transition: all .3s;
+    }
+
+    .mob-links a:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .mob-cta {
+      margin-top: .75rem;
+      background: var(--gradient) !important;
+      color: #fff !important;
+      text-align: center;
+      border-radius: 12px !important;
+    }
+
+    /* ══════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: .5;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .orb1 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 0, 128, .14), transparent);
+      top: -160px;
+      right: -140px;
+      animation: orbFloat 7s ease-in-out infinite;
+    }
+
+    .orb2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(123, 47, 190, .13), transparent);
+      bottom: -140px;
+      left: -120px;
+      animation: orbFloat 7s ease-in-out infinite reverse;
+    }
+
+    @keyframes orbFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-28px) rotate(6deg);
+      }
+    }
+
+    canvas#sparks {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 0, 128, .08);
+      border: 1px solid rgba(255, 0, 128, .28);
+      border-radius: 50px;
+      padding: 5px 15px;
+      font-size: .76rem;
+      color: var(--pink);
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+      animation: pillGlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pillGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 128, .2);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(255, 0, 128, 0);
+      }
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.4rem;
+    }
+
+    .grad {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      background: var(--pink);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 1s ease-in-out infinite;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      padding: .85rem 1.9rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 24px rgba(255, 0, 128, .35);
+      transition: transform .3s, box-shadow .3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 0, 128, .5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: .83rem 1.9rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all .3s;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+      transform: translateY(-3px);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-n {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-l {
+      font-size: .72rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Code Window */
+    .code-win {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px var(--shadow);
+      animation: winFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes winFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    .win-bar {
+      background: var(--card2);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wdot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .wr {
+      background: #FF5F57
+    }
+
+    .wy {
+      background: #FEBC2E
+    }
+
+    .wg {
+      background: #28C840
+    }
+
+    .wfile {
+      font-size: .78rem;
+      color: var(--text3);
+      margin-left: 8px;
+    }
+
+    .win-body {
+      padding: 1.4rem 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: .82rem;
+      line-height: 1.75;
+    }
+
+    .cl {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .ln {
+      color: var(--text3);
+      min-width: 18px;
+      user-select: none;
+    }
+
+    .kw {
+      color: #FF79C6
+    }
+
+    .str {
+      color: #F1FA8C
+    }
+
+    .fn {
+      color: #50FA7B
+    }
+
+    .vr {
+      color: #8BE9FD
+    }
+
+    .cm {
+      color: #6272A4
+    }
+
+    .nm {
+      color: #BD93F9
+    }
+
+    /* ══════════════════════════════════════════════
+       SECTION COMMONS
+    ══════════════════════════════════════════════ */
+    section {
+      padding: 6rem 1.5rem;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .s-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 0, 128, .07);
+      border: 1px solid rgba(255, 0, 128, .2);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: .72rem;
+      color: var(--pink);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: .9rem;
+    }
+
+    .s-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      line-height: 1.2;
+      margin-bottom: .9rem;
+    }
+
+    .s-sub {
+      font-size: .97rem;
+      color: var(--text2);
+      line-height: 1.72;
+      max-width: 580px;
+    }
+
+    .s-hdr {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .s-hdr .s-sub {
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════════════ */
+    #about {
+      background: var(--bg2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .why-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all .35s;
+    }
+
+    .why-card:hover {
+      border-color: var(--border2);
+      transform: translateX(8px);
+      box-shadow: 0 8px 32px rgba(255, 0, 128, .1);
+    }
+
+    .why-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      color: var(--pink);
+      background: rgba(255, 0, 128, .09);
+      border: 1px solid rgba(255, 0, 128, .18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all .35s;
+    }
+
+    .why-card:hover .why-ico {
+      color: #fff;
+      background: var(--gradient);
+      border-color: transparent;
+    }
+
+    .why-ct h4 {
+      font-size: .97rem;
+      font-weight: 700;
+      margin-bottom: .3rem;
+    }
+
+    .why-ct p {
+      font-size: .84rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════════ */
+    #services {
+      background: var(--bg);
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all .4s cubic-bezier(.175, .885, .32, 1.275);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .srv-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform .4s;
+    }
+
+    .srv-card:hover {
+      border-color: rgba(255, 0, 128, .3);
+      transform: translateY(-9px);
+      box-shadow: 0 24px 60px rgba(255, 0, 128, .15);
+    }
+
+    .srv-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .srv-ico {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      background: rgba(255, 0, 128, .09);
+      border: 1px solid rgba(255, 0, 128, .18);
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 1.4rem;
+      transition: all .4s;
+    }
+
+    .srv-card:hover .srv-ico {
+      background: var(--gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .srv-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .65rem;
+    }
+
+    .srv-desc {
+      font-size: .87rem;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 1.3rem;
+    }
+
+    .srv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .srv-tag {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(255, 0, 128, .09);
+      color: var(--pink);
+      border: 1px solid rgba(255, 0, 128, .15);
+    }
+
+    .srv-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--pink);
+      font-size: .82rem;
+      font-weight: 700;
+      margin-top: 1.3rem;
+      transition: gap .3s;
+    }
+
+    .srv-more:hover {
+      gap: 12px;
+    }
+
+    /* ══════════════════════════════════════════════
+       TECHNOLOGIES (Modern Crisp Grid like reference)
+    ══════════════════════════════════════════════ */
+    #technologies {
+      background: var(--bg2);
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tech-card {
+      background: var(--tech-bg);
+      border: 1px solid var(--tech-border);
+      border-radius: 18px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      transition: all .35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity .35s ease;
+      z-index: 0;
+    }
+
+    .tech-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-8px);
+      box-shadow: 0 16px 36px rgba(255, 0, 122, 0.15);
+    }
+
+    .tech-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      margin-bottom: 0.85rem;
+      background: rgba(255, 0, 122, 0.05);
+      color: #3b82f6;
+      transition: all .35s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tech-card:hover .tech-icon-box {
+      transform: scale(1.15) rotate(4deg);
+      background: var(--gradient);
+      color: #ffffff !important;
+    }
+
+    .tech-card:hover .tech-icon-box i {
+      color: #ffffff !important;
+    }
+
+    .tech-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 2px;
+    }
+
+    .tech-cat {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text3);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══════════════════════════════════════════════
+       PROCESS
+    ══════════════════════════════════════════════ */
+    #process {
+      background: var(--bg);
+    }
+
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.2rem;
+      position: relative;
+    }
+
+    .proc-grid::before {
+      content: '';
+      position: absolute;
+      top: 29px;
+      left: 7%;
+      right: 7%;
+      height: 2px;
+      background: var(--gradient);
+      opacity: .25;
+    }
+
+    .proc-step {
+      text-align: center;
+    }
+
+    .step-n {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.1rem;
+      box-shadow: 0 0 0 6px rgba(255, 0, 128, .1);
+      transition: all .3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .proc-step:hover .step-n {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 14px rgba(255, 0, 128, .15);
+    }
+
+    .step-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: .45rem;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-size: .8rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    /* ══════════════════════════════════════════════
+       PORTFOLIO
+    ══════════════════════════════════════════════ */
+    #portfolio {
+      background: var(--bg2);
+    }
+
+    .port-filter {
+      display: flex;
+      gap: .5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .flt-btn {
+      padding: .45rem 1.15rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .flt-btn.on,
+    .flt-btn:hover {
+      background: var(--gradient);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .port-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all .4s;
+    }
+
+    .port-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(255, 0, 128, .3);
+      box-shadow: 0 26px 60px rgba(255, 0, 128, .18);
+    }
+
+    .port-img {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+    }
+
+    .port-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .port-card:hover .port-ov {
+      opacity: 1;
+    }
+
+    .ov-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: #222;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .95rem;
+      transition: all .3s;
+    }
+
+    .ov-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .port-info {
+      padding: 1.4rem;
+    }
+
+    .port-tags {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin-bottom: .7rem;
+    }
+
+    .port-tag {
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 50px;
+      background: rgba(255, 0, 128, .09);
+      color: var(--pink);
+    }
+
+    .port-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .port-desc {
+      font-size: .83rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    /* ══════════════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════════════ */
+    #testimonials {
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .testi-slider-outer {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      overflow: hidden;
+      padding: 1.5rem 0 2rem;
+    }
+
+    /* Edge Gradient Fade Masks */
+    .testi-slider-outer::before,
+    .testi-slider-outer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 140px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .testi-slider-outer::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg) 20%, transparent 100%);
+    }
+
+    .testi-slider-outer::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg) 20%, transparent 100%);
+    }
+
+    .testi-track-wrap {
+      display: flex;
+      gap: 1.6rem;
+      width: max-content;
+      animation: autoSlideTestimonials 70s linear infinite;
+    }
+
+    .testi-track-wrap:hover,
+    .testi-track-wrap.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes autoSlideTestimonials {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .test-card {
+      width: 380px;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem 1.9rem;
+      transition: all .35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px var(--shadow);
+      position: relative;
+    }
+
+    .test-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--pink);
+      box-shadow: 0 22px 50px rgba(255, 0, 122, 0.16);
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: .8rem;
+    }
+
+    .stars i {
+      color: #FEBC2E;
+      font-size: .88rem;
+    }
+
+    .quote-icon {
+      font-size: 2.5rem;
+      color: var(--pink);
+      opacity: .25;
+      line-height: 1;
+      margin-bottom: .6rem;
+    }
+
+    .test-txt {
+      font-size: .92rem;
+      color: var(--text2);
+      line-height: 1.72;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .test-auth {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ava {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(255, 0, 122, 0.25);
+      overflow: hidden;
+    }
+
+    .ava img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .ava-info h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ava-info span {
+      font-size: .78rem;
+      color: var(--pink);
+      font-weight: 600;
+      display: block;
+    }
+
+    .ava-info small {
+      font-size: .72rem;
+      color: var(--text3);
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .test-card {
+        width: 320px;
+        padding: 1.8rem 1.4rem;
+      }
+
+      .testi-slider-outer::before,
+      .testi-slider-outer::after {
+        width: 60px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .test-card {
+        width: 280px;
+        padding: 1.5rem 1.15rem;
+      }
+
+      .test-txt {
+        font-size: .86rem;
+      }
+
+      .testi-slider-outer::before,
+      .testi-slider-outer::after {
+        width: 30px;
+      }
+    }
+
+    /* ══════════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════════ */
+    #contact {
+      background: var(--bg2);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .con-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: .9rem;
+    }
+
+    .con-info p {
+      font-size: .9rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .con-methods {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+
+    .con-btn {
+      display: flex;
+      align-items: center;
+      gap: .95rem;
+      padding: .9rem 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: all .3s;
+    }
+
+    .con-btn:hover {
+      border-color: var(--border2);
+      transform: translateX(6px);
+      box-shadow: 0 6px 22px rgba(255, 0, 128, .1);
+    }
+
+    .con-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .ico-wa {
+      background: rgba(37, 211, 102, .12);
+      color: var(--whatsapp);
+    }
+
+    .ico-em {
+      background: rgba(255, 0, 128, .1);
+      color: var(--pink);
+    }
+
+    .ico-ph {
+      background: rgba(123, 47, 190, .1);
+      color: var(--purple);
+    }
+
+    .con-label {
+      font-size: .72rem;
+      color: var(--text3);
+      display: block;
+    }
+
+    .con-val {
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .con-arr {
+      margin-left: auto;
+      color: var(--text3);
+      font-size: .8rem;
+    }
+
+    /* Form */
+    .form-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.4rem;
+    }
+
+    .form-hdr h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .form-hdr p {
+      font-size: .82rem;
+      color: var(--text3);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .fg {
+      margin-bottom: 1.1rem;
+    }
+
+    .fg label {
+      display: block;
+      font-size: .81rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: .4rem;
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      width: 100%;
+      padding: .75rem .95rem;
+      background: var(--inp-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: .88rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color .3s, box-shadow .3s;
+      outline: none;
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 0, 128, .1);
+    }
+
+    .fg textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .fg select option {
+      background: var(--card);
+    }
+
+    .btn-send {
+      width: 100%;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      padding: .95rem;
+      border-radius: 12px;
+      font-size: .97rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 4px 22px rgba(255, 0, 128, .3);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(255, 0, 128, .5);
+    }
+
+    .btn-send:active {
+      transform: scale(.98);
+    }
+
+    .form-ok {
+      display: none;
+      margin-top: .9rem;
+      background: rgba(40, 200, 65, .1);
+      border: 1px solid rgba(40, 200, 65, .3);
+      border-radius: 10px;
+      padding: .9rem 1.2rem;
+      color: #28C840;
+      font-size: .87rem;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    /* ══════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════ */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 4rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .ft-brand p {
+      font-size: .87rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin: 1rem 0 1.4rem;
+      max-width: 270px;
+    }
+
+    .ft-socials {
+      display: flex;
+      gap: .65rem;
+    }
+
+    .soc-lnk {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text3);
+      font-size: .85rem;
+      transition: all .3s;
+    }
+
+    .soc-lnk:hover {
+      background: var(--gradient);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-3px);
+    }
+
+    .ft-col h4 {
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .ft-links {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+
+    .ft-links a {
+      font-size: .83rem;
+      color: var(--text3);
+      transition: all .3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ft-links a:hover {
+      color: var(--pink);
+      transform: translateX(4px);
+    }
+
+    .ft-bot {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .ft-bot p {
+      font-size: .82rem;
+      color: var(--text3);
+    }
+
+    .ft-blinks {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .ft-blinks a {
+      font-size: .82rem;
+      color: var(--text3);
+      transition: color .3s;
+    }
+
+    .ft-blinks a:hover {
+      color: var(--pink);
+    }
+
+    /* ══════════════════════════════════════════════
+       FLOATING BUTTONS
+    ══════════════════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9997;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 4px 22px rgba(37, 211, 102, .5);
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform .3s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+    }
+
+    @keyframes waPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 22px rgba(37, 211, 102, .5);
+      }
+
+      50% {
+        box-shadow: 0 4px 42px rgba(37, 211, 102, .8), 0 0 0 12px rgba(37, 211, 102, .08);
+      }
+    }
+
+    .wa-tip {
+      position: absolute;
+      right: 68px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: .78rem;
+      white-space: nowrap;
+      color: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .wa-float:hover .wa-tip {
+      opacity: 1;
+    }
+
+    #scrollTop {
+      position: fixed;
+      bottom: 6.5rem;
+      right: 2rem;
+      z-index: 9996;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(255, 0, 128, .35);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .35s, transform .35s;
+    }
+
+    #scrollTop.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #scrollTop:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ══════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════ */
+    @media(max-width:1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .hero-title,
+      .hero-btns,
+      .stats-row {
+        text-align: left;
+      }
+
+      .badge-pill {
+        margin: 0 0 1.4rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .btn-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 4rem 1.2rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .ft-bot {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .proc-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.2rem 1.4rem;
+      }
+
+      .proc-grid::before {
+        display: none;
+      }
+
+      .stats-row {
+        gap: 1.5rem;
+      }
+    }
+
+    @media(max-width:640px) {
+      .proc-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem 1rem;
+      }
+    }
+
+    @media(max-width:400px) {
+      .proc-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.8rem;
+      }
+
+      .hero-btns a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-row {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+
+      .hero-title {
+        font-size: clamp(1.85rem, 7.5vw, 2.35rem) !important;
+        line-height: 1.2 !important;
+        letter-spacing: -.5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-wrap">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-img-wrap">
+          <img src="./images/logo.jpg" alt="DevSotic Logo"
+            onerror="this.parentElement.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        </div>
+        <div id="logoFallback" style="display:none; align-items:center; gap:0.5rem;">
+          <span class="logo-code">&lt;/&gt;</span>
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-title">DevSotic</span>
+          <span class="brand-tagline">Ideas → Code → Impact</span>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active-link">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="has-drop">
+          <a href="#">Services <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+          <ul class="drop-menu">
+            <li><a href="services.html#web"><i class="fas fa-globe"></i>Web Development</a></li>
+            <li><a href="services.html#mobile"><i class="fas fa-mobile-alt"></i>Mobile Apps</a></li>
+            <li><a href="services.html#uiux"><i class="fas fa-palette"></i>UI/UX Design</a></li>
+            <li><a href="services.html#cloud"><i class="fas fa-cloud"></i>Cloud &amp; DevOps</a></li>
+            <li><a href="services.html#ai"><i class="fas fa-robot"></i>AI &amp; ML Solutions</a></li>
+            <li><a href="services.html#security"><i class="fas fa-shield-alt"></i>SEO Services</a></li>
+          </ul>
+        </li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Right side -->
+      <div class="nav-right">
+        <!-- Theme toggle -->
+        <div class="theme-pill">
+          <button class="th-btn on" id="btnDark" onclick="setTheme('dark')" title="Dark Mode"><i
+              class="fas fa-moon"></i></button>
+          <button class="th-btn" id="btnLight" onclick="setTheme('light')" title="Light Mode"><i
+              class="fas fa-sun"></i></button>
+        </div>
+        <a href="contact.html" class="btn-nav">Get Free Quote <i class="fas fa-arrow-right"></i></a>
+        <!-- Hamburger -->
+        <div class="hamburger" id="ham" onclick="toggleMob()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mob-menu">
+    <ul class="mob-links">
+      <li><a href="index.html" onclick="toggleMob()">Home</a></li>
+      <li><a href="about.html" onclick="toggleMob()">About Us</a></li>
+      <li><a href="services.html" onclick="toggleMob()">Services</a></li>
+      <li><a href="pricing.html" onclick="toggleMob()">Pricing</a></li>
+      <li><a href="contact.html" onclick="toggleMob()">Contact</a></li>
+      <li><a href="contact.html" onclick="toggleMob()" class="mob-cta">Get Free Quote →</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+  <section id="home">
+    <div class="hero-bg">
+      <div class="grid-lines"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <canvas id="sparks"></canvas>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Left -->
+      <div class="hero-content">
+        <div class="badge-pill"><span class="badge-dot"></span> Available for Projects &nbsp;<i
+            class="fa-solid fa-rocket"></i></div>
+
+        <h1 class="hero-title">
+          We Build<br>
+          <span class="grad" id="typed"></span><span class="cursor"></span><br>
+          That <span class="grad">Matter</span>
+        </h1>
+
+        <p class="hero-desc">
+          DevSotic is a premium software development company — turning bold ideas into powerful, scalable digital
+          products that drive real-world impact.
+        </p>
+
+        <div class="hero-btns">
+          <a href="contact.html" class="btn-primary">Start Your Project <i class="fas fa-rocket"></i></a>
+          <a href="#portfolio" class="btn-ghost"><i class="fas fa-play-circle"></i> View Our Work</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-n counter" data-t="200">0</div>
+            <div class="stat-l">Projects Done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n counter" data-t="150">0</div>
+            <div class="stat-l">Happy Clients</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n counter" data-t="2">0</div>
+            <div class="stat-l">Years Exp</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n counter" data-t="8">0</div>
+            <div class="stat-l">Expert Team</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Code Window -->
+      <div class="hero-visual">
+        <div class="code-win">
+          <div class="win-bar">
+            <div class="wdot wr"></div>
+            <div class="wdot wy"></div>
+            <div class="wdot wg"></div>
+            <span class="wfile">devsotic.js</span>
+          </div>
+          <div class="win-body">
+            <div class="cl"><span class="ln">1</span><span><span class="kw">const</span> <span
+                  class="vr">DevSotic</span> = {</span></div>
+            <div class="cl"><span class="ln">2</span><span>&nbsp;&nbsp;<span class="vr">mission</span>: <span
+                  class="str">'Ideas → Code → Impact'</span>,</span></div>
+            <div class="cl"><span class="ln">3</span><span>&nbsp;&nbsp;<span class="vr">services</span>: [<span
+                  class="str">'Web'</span>, <span class="str">'Mobile'</span>, <span class="str">'AI'</span>],</span>
+            </div>
+            <div class="cl"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="vr">quality</span>: <span
+                  class="str">'Premium '</span>,</span></div>
+            <div class="cl"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="fn">build</span>: <span
+                  class="kw">async</span> () => {</span></div>
+            <div class="cl"><span class="ln">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">const</span> <span
+                  class="vr">idea</span> = <span class="kw">await</span> <span class="fn">getYourVision</span>();</span>
+            </div>
+            <div class="cl"><span class="ln">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span
+                  class="fn">transformToReality</span>(<span class="vr">idea</span>);</span></div>
+            <div class="cl"><span class="ln">8</span><span>&nbsp;&nbsp;}</span></div>
+            <div class="cl"><span class="ln">9</span><span>};</span></div>
+            <div class="cl"><span class="ln">10</span><span></span></div>
+            <div class="cl"><span class="ln">11</span><span><span class="cm">// Ready to build something
+                  great?</span></span></div>
+            <div class="cl"><span class="ln">12</span><span><span class="vr">DevSotic</span>.<span
+                  class="fn">build</span>(); <span class="cm">// Always</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+     SERVICES
+═══════════════════════════════════ -->
+  <section id="services">
+    <div class="wrap">
+      <div class="s-hdr" data-aos="fade-up">
+        <div class="s-badge">Our Services</div>
+        <h2 class="s-title">What We <span class="grad">Deliver</span></h2>
+        <p class="s-sub">End-to-end software solutions crafted with precision, built for performance, and designed to
+          scale.</p>
+      </div>
+
+      <div class="srv-grid">
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="srv-ico"><i class="fa-solid fa-globe"></i></div>
+          <h3 class="srv-title">Web Development</h3>
+          <p class="srv-desc">High-performance, responsive web applications built with cutting-edge technologies and
+            pixel-perfect UI/UX.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">React</span><span class="srv-tag">Next.js</span>
+            <span class="srv-tag">Node.js</span><span class="srv-tag">Laravel</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="srv-ico"><i class="fa-brands fa-android"></i></div>
+          <h3 class="srv-title">Mobile App Development</h3>
+          <p class="srv-desc">Native & cross-platform mobile apps delivering exceptional user experiences on iOS and
+            Android.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Flutter</span><span class="srv-tag">React Native</span>
+            <span class="srv-tag">Swift</span><span class="srv-tag">Kotlin</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="srv-ico"><i class="fa-solid fa-palette"></i></div>
+          <h3 class="srv-title">UI/UX Design</h3>
+          <p class="srv-desc">Stunning, intuitive designs that captivate users and drive engagement through thoughtful
+            user experience.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Figma</span><span class="srv-tag">Prototyping</span>
+            <span class="srv-tag">Design Systems</span><span class="srv-tag">Branding</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="srv-ico"><i class="fa-regular fa-cloud"></i></div>
+          <h3 class="srv-title">Cloud & DevOps</h3>
+          <p class="srv-desc">Scalable cloud infrastructure, CI/CD pipelines, and DevOps automation for seamless,
+            reliable deployments.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">AWS</span><span class="srv-tag">Docker</span>
+            <span class="srv-tag">Kubernetes</span><span class="srv-tag">CI/CD</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="srv-ico"><i class="fa-solid fa-robot"></i></div>
+          <h3 class="srv-title">AI & ML Solutions</h3>
+          <p class="srv-desc">Intelligent automation and AI-powered features that give your business a decisive
+            competitive edge.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Chatbots</span><span class="srv-tag">ML Models</span>
+            <span class="srv-tag">AI APIs</span><span class="srv-tag">Analytics</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="srv-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="srv-ico"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="srv-title">Cybersecurity</h3>
+          <p class="srv-desc">Comprehensive security audits, penetration testing, and ongoing monitoring to protect your
+            digital assets.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Pen Testing</span><span class="srv-tag">Audits</span>
+            <span class="srv-tag">SSL/TLS</span><span class="srv-tag">Compliance</span>
+          </div>
+          <a href="#contact" class="srv-more">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     TECHNOLOGIES
+═══════════════════════════════════ -->
+  <section id="technologies">
+    <div class="wrap">
+      <div class="s-hdr" data-aos="fade-up">
+        <div class="s-badge">Tech Stack</div>
+        <h2 class="s-title">Technologies We <span class="grad">Master</span></h2>
+        <p class="s-sub">The latest and most powerful technologies to build world-class digital solutions.</p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="tech-icon-box" style="color:#E34F26;"><i class="devicon-html5-plain"></i></div>
+          <div class="tech-name">HTML5</div>
+          <div class="tech-cat">Frontend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="30">
+          <div class="tech-icon-box" style="color:#1572B6;"><i class="devicon-css3-plain"></i></div>
+          <div class="tech-name">CSS3</div>
+          <div class="tech-cat">Frontend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="60">
+          <div class="tech-icon-box" style="color:#F7DF1E;"><i class="devicon-javascript-plain"></i></div>
+          <div class="tech-name">JavaScript</div>
+          <div class="tech-cat">Frontend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="90">
+          <div class="tech-icon-box" style="color:#61DAFB;"><i class="devicon-react-original"></i></div>
+          <div class="tech-name">React</div>
+          <div class="tech-cat">Frontend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="120">
+          <div class="tech-icon-box" style="color:#000000;"><i class="devicon-nextjs-original"></i></div>
+          <div class="tech-name">Next.js</div>
+          <div class="tech-cat">Framework</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="tech-icon-box" style="color:#339933;"><i class="devicon-nodejs-plain"></i></div>
+          <div class="tech-name">Node.js</div>
+          <div class="tech-cat">Backend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="tech-icon-box" style="color:#777BB4;"><i class="devicon-php-plain"></i></div>
+          <div class="tech-name">PHP</div>
+          <div class="tech-cat">Backend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="30">
+          <div class="tech-icon-box" style="color:#FF2D20;"><i class="devicon-laravel-plain"></i></div>
+          <div class="tech-name">Laravel</div>
+          <div class="tech-cat">Backend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="60">
+          <div class="tech-icon-box" style="color:#21759B;"><i class="devicon-wordpress-plain"></i></div>
+          <div class="tech-name">WordPress</div>
+          <div class="tech-cat">CMS</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="90">
+          <div class="tech-icon-box" style="color:#02569B;"><i class="devicon-flutter-plain"></i></div>
+          <div class="tech-name">Flutter</div>
+          <div class="tech-cat">Mobile</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="120">
+          <div class="tech-icon-box" style="color:#3DDC84;"><i class="devicon-android-plain"></i></div>
+          <div class="tech-name">Android</div>
+          <div class="tech-cat">Mobile</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="tech-icon-box" style="color:#61DAFB;"><i class="devicon-react-original"></i></div>
+          <div class="tech-name">React Native</div>
+          <div class="tech-cat">Mobile</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="tech-icon-box" style="color:#007396;"><i class="devicon-java-plain"></i></div>
+          <div class="tech-name">Java</div>
+          <div class="tech-cat">Backend</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="30">
+          <div class="tech-icon-box" style="color:#FFCA28;"><i class="devicon-firebase-plain"></i></div>
+          <div class="tech-name">Firebase</div>
+          <div class="tech-cat">Platform</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="60">
+          <div class="tech-icon-box" style="color:#4479A1;"><i class="devicon-mysql-plain"></i></div>
+          <div class="tech-name">MySQL</div>
+          <div class="tech-cat">Database</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="90">
+          <div class="tech-icon-box" style="color:#47A248;"><i class="devicon-mongodb-plain"></i></div>
+          <div class="tech-name">MongoDB</div>
+          <div class="tech-cat">Database</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="120">
+          <div class="tech-icon-box" style="color:#FF9900;"><i class="devicon-amazonwebservices-original"></i></div>
+          <div class="tech-name">AWS</div>
+          <div class="tech-cat">Cloud</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="tech-icon-box" style="color:#4285F4;"><i class="devicon-googlecloud-plain"></i></div>
+          <div class="tech-name">Google Cloud</div>
+          <div class="tech-cat">Cloud</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="tech-icon-box" style="color:#F05032;"><i class="devicon-git-plain"></i></div>
+          <div class="tech-name">Git</div>
+          <div class="tech-cat">DevOps</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="30">
+          <div class="tech-icon-box" style="color:#2496ED;"><i class="devicon-docker-plain"></i></div>
+          <div class="tech-name">Docker</div>
+          <div class="tech-cat">DevOps</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="60">
+          <div class="tech-icon-box" style="color:#FF007A;"><i class="fas fa-network-wired"></i></div>
+          <div class="tech-name">REST APIs</div>
+          <div class="tech-cat">Integration</div>
+        </div>
+
+        <div class="tech-card" data-aos="zoom-in" data-aos-delay="90">
+          <div class="tech-icon-box" style="color:#8A2BE2;"><i class="fas fa-brain"></i></div>
+          <div class="tech-name">AI Tools</div>
+          <div class="tech-cat">AI / ML</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     PROCESS
+═══════════════════════════════════ -->
+  <section id="process">
+    <div class="wrap">
+      <div class="s-hdr" data-aos="fade-up">
+        <div class="s-badge">Our Process</div>
+        <h2 class="s-title">How We <span class="grad">Work</span></h2>
+        <p class="s-sub">A streamlined, proven workflow designed to deliver exceptional results on time and within
+          budget.</p>
+      </div>
+
+      <div class="proc-grid">
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="0">
+          <div class="step-n">01</div>
+          <h3 class="step-title">Discovery</h3>
+          <p class="step-desc">We deeply understand your goals, audience, and technical requirements before writing a
+            single line of code.</p>
+        </div>
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="80">
+          <div class="step-n">02</div>
+          <h3 class="step-title">Planning</h3>
+          <p class="step-desc">Detailed roadmap, technical architecture, and project timeline tailored precisely to your
+            needs.</p>
+        </div>
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="160">
+          <div class="step-n">03</div>
+          <h3 class="step-title">Design</h3>
+          <p class="step-desc">Stunning UI/UX prototypes and design systems aligned with your brand — built for real
+            humans.</p>
+        </div>
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="240">
+          <div class="step-n">04</div>
+          <h3 class="step-title">Development</h3>
+          <p class="step-desc">Agile sprints with regular demos, rigorous code reviews, and continuous testing at every
+            stage.</p>
+        </div>
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="320">
+          <div class="step-n">05</div>
+          <h3 class="step-title">Launch</h3>
+          <p class="step-desc">Smooth go-live with full QA, performance optimization, and dedicated launch support.</p>
+        </div>
+        <div class="proc-step" data-aos="fade-up" data-aos-delay="400">
+          <div class="step-n">06</div>
+          <h3 class="step-title">Support</h3>
+          <p class="step-desc">Ongoing maintenance, updates, and 24/7 technical support to keep your product running at
+            its best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     PORTFOLIO
+═══════════════════════════════════ -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="s-hdr" data-aos="fade-up">
+        <div class="s-badge">Portfolio</div>
+        <h2 class="s-title">Our Latest <span class="grad">Work</span></h2>
+        <p class="s-sub">A curated selection of projects that showcase our capabilities and commitment to excellence.
+        </p>
+      </div>
+
+      <div class="port-filter" data-aos="fade-up">
+        <button class="flt-btn on">All</button>
+        <button class="flt-btn">Web Apps</button>
+        <button class="flt-btn">Mobile</button>
+        <button class="flt-btn">E-Commerce</button>
+        <button class="flt-btn">SaaS</button>
+      </div>
+
+      <div class="port-grid">
+
+        <div class="port-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="port-img" style="background:linear-gradient(135deg,#FF0080,#7B2FBE)"><img
+              src="./images/aervon.png" alt="aervon client">
+            <div class="port-ov">
+              <button class="ov-btn"><i class="fas fa-eye"></i></button>
+              <button class="ov-btn"><i class="fas fa-external-link-alt"></i></button>
+            </div>
+          </div>
+          <div class="port-info">
+            <div class="port-tags"><span class="port-tag">React</span><span class="port-tag">Node.js</span><span
+                class="port-tag">MongoDB</span></div>
+            <h3 class="port-title">Aervon E-Commerce Platform</h3>
+            <p class="port-desc">Full-featured e-commerce with real-time inventory, payment gateway, and advanced admin
+              dashboard.</p>
+          </div>
+        </div>
+
+        <div class="port-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="port-img" style="background:linear-gradient(135deg,#4F46E5,#0EA5E9)"><img
+              src="./images/aervon.png" alt="aervon client">
+            <div class="port-ov">
+              <button class="ov-btn"><i class="fas fa-eye"></i></button>
+              <button class="ov-btn"><i class="fas fa-external-link-alt"></i></button>
+            </div>
+          </div>
+          <div class="port-info">
+            <div class="port-tags"><span class="port-tag">Next.js</span><span class="port-tag">Firebase</span><span
+                class="port-tag">AI</span></div>
+            <h3 class="port-title">AnalytiX SaaS Dashboard</h3>
+            <p class="port-desc">AI-powered business analytics with real-time data visualization and predictive insights
+              engine.</p>
+          </div>
+        </div>
+
+        <div class="port-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="port-img" style="background:linear-gradient(135deg,#10B981,#0EA5E9)"><img
+              src="./images/aervon.png" alt="aervon client">
+            <div class="port-ov">
+              <button class="ov-btn"><i class="fas fa-eye"></i></button>
+              <button class="ov-btn"><i class="fas fa-external-link-alt"></i></button>
+            </div>
+          </div>
+          <div class="port-info">
+            <div class="port-tags"><span class="port-tag">Flutter</span><span class="port-tag">Firebase</span><span
+                class="port-tag">Node.js</span></div>
+            <h3 class="port-title">MediCare Health App</h3>
+            <p class="port-desc">Cross-platform telemedicine app with appointment booking and health record management.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════ -->
+  <!-- ═══════════════════════════════════
+     TESTIMONIALS (AUTO-SLIDING CAROUSEL)
+═══════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="s-hdr" data-aos="fade-up">
+        <div class="s-badge">Testimonials</div>
+        <h2 class="s-title">What Clients <span class="grad">Say</span></h2>
+        <p class="s-sub">Hear directly from businesses and founders we've helped transform through technology.</p>
+      </div>
+    </div>
+
+    <!-- Infinite Auto-Sliding Marquee Track -->
+    <div class="testi-slider-outer" id="testiSliderOuter">
+      <div class="testi-track-wrap" id="testiTrack">
+
+        <!-- ── REVIEW 1 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic delivered our e-commerce platform ahead of schedule — it exceeded every
+              expectation. The code quality, loading speed, and UI finesse were exceptional. Our online sales increased
+              by 40% within the first month of launch!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava"><img src="./images/aeravon.jpeg" alt="Abhishek Rajput"></div>
+            <div class="ava-info">
+              <h5>Abhishek Rajput</h5>
+              <span>Founder &amp; CEO</span>
+              <small>Aervon.com • E-Commerce</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 2 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Their technical expertise and professionalism are truly top-notch. They built our
+              cross-platform mobile app from scratch in just 8 weeks. Communication was smooth throughout, and
+              post-launch support has been outstanding.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #FF007A, #8A2BE2);"><img
+                src="./images/Professional South Asian Office Portrait.png" alt=""></div>
+            <div class="ava-info">
+              <h5>Vivek Singh</h5>
+              <span>Founder</span>
+              <small>Choudhary Enterprises • D2C</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 3 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic's AI integration automated 65% of our manual support and document workflows.
+              Their SaaS cloud architecture is rock-solid and effortlessly scalable. A development partner that
+              genuinely understands business goals.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #8A2BE2, #4F46E5);"><img
+                src="./images/suraj.jpeg" alt=""></div>
+            <div class="ava-info">
+              <h5>Suraj Sharma</h5>
+              <span>Founder</span>
+              <small>Casa Enterprises</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 4 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Working with DevSotic was seamless. They redesigned our entire learning management
+              system with real-time test analytics and video streaming. Student engagement and retention skyrocketed by
+              75%!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #FF007A, #FF7A00);">AD</div>
+            <div class="ava-info">
+              <h5>Ananya Deshmukh</h5>
+              <span>Co-Founder &amp; VP</span>
+              <small>EduSphere Global • EdTech</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 5 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">From automated lead routing to multi-tier WhatsApp triggers, DevSotic built a custom
+              enterprise CRM that streamlined our sales pipeline. Their engineering team is exceptionally disciplined
+              and delivers on time.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #0EA5E9, #4F46E5);">VS</div>
+            <div class="ava-info">
+              <h5>Vikramaditya Singhania</h5>
+              <span>Managing Director</span>
+              <small>Zenith Real Estate &amp; Capital</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 6 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic engineered our HIPAA-compliant telemedicine web and mobile app with encrypted
+              video calls and digital prescriptions. Zero downtime, robust data privacy, and a stunning, easy-to-use
+              patient interface.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #10B981, #00F2FE);">SP</div>
+            <div class="ava-info">
+              <h5>Sneha Patel</h5>
+              <span>Head of Operations</span>
+              <small>HealthNest Telemedicine</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 7 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Security and sub-second transaction latency were our prime requirements. DevSotic
+              architected our fintech payment gateway flawlessly. Their mastery over Node.js microservices and banking
+              APIs is world-class.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #6366F1, #A855F7);">DM</div>
+            <div class="ava-info">
+              <h5>David Miller</h5>
+              <span>Product Director</span>
+              <small>FinNova Payments Ltd (UK)</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 8 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Live GPS tracking, automated driver allocation, and predictive delivery windows —
+              DevSotic built our entire supply chain engine with pinpoint accuracy. It saved our operational team
+              hundreds of manual hours every week.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #EC4899, #EF4444);">RV</div>
+            <div class="ava-info">
+              <h5>Rohan Verma</h5>
+              <span>Co-Founder &amp; COO</span>
+              <small>QuickCart Logistics</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 9 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Our D2C web store feels like a luxury Parisian brand! Blazing fast page loads,
+              frictionless one-click checkout, and high-converting animations. DevSotic translated our exact brand
+              identity into digital perfection.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #D946EF, #8B5CF6);">KK</div>
+            <div class="ava-info">
+              <h5>Kavita Krishnan</h5>
+              <span>Creative Director</span>
+              <small>LuxeAura Fashion • D2C</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 10 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic migrated our entire legacy infrastructure to automated Kubernetes clusters on
+              AWS without a single second of downtime. Our monthly server bills decreased by 35% while performance
+              tripled.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #06B6D4, #3B82F6);">AJ</div>
+            <div class="ava-info">
+              <h5>Amitabh Joshi</h5>
+              <span>VP Infrastructure</span>
+              <small>CloudCore Global Networks</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 11 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Building technology for rural connectivity is uniquely tough, but DevSotic created an
+              offline-first PWA that functions reliably even on slow 2G networks. Their empathy and technical clarity
+              are outstanding.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #059669, #14B8A6);">NK</div>
+            <div class="ava-info">
+              <h5>Neha Kulkarni</h5>
+              <span>Founder</span>
+              <small>AgriConnect Smart Farming</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 12 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic integrated custom LLM agents, vector embeddings, and real-time semantic search
+              into our enterprise portal. Their code is exceptionally clean, modular, and future-proof. Top
+              recommendation for AI engineering.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #8B5CF6, #3B82F6);">MV</div>
+            <div class="ava-info">
+              <h5>Marcus Vance</h5>
+              <span>CTO</span>
+              <small>NexaLogic AI (California, USA)</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 13 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Automated test report delivery over WhatsApp, patient self-scheduling, and unified
+              billing across 12 branch clinics. DevSotic delivered a comprehensive software system that removed all our
+              operational bottlenecks.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #F43F5E, #FB7185);">PA</div>
+            <div class="ava-info">
+              <h5>Pooja Agarwal</h5>
+              <span>Executive Director</span>
+              <small>CarePlus Diagnostics Network</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 14 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Handled 50,000+ simultaneous users during our nationwide concert ticket drop without a
+              hiccup. The high-concurrency Redis caching and load balancing implemented by DevSotic was phenomenal!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #F97316, #EC4899);">SM</div>
+            <div class="ava-info">
+              <h5>Siddharth Malhotra</h5>
+              <span>Founder &amp; CEO</span>
+              <small>EventPulse Entertainment</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REVIEW 15 ── -->
+        <div class="test-card">
+          <div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic designed and deployed our full-featured HRMS with automated payroll compliance,
+              biometric time-tracking, and employee self-service. The team is proactive, transparent, and always
+              delivers beyond promise.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #3B82F6, #8B5CF6);">TS</div>
+            <div class="ava-info">
+              <h5>Tanvi Saxena</h5>
+              <span>Head of Product</span>
+              <small>WorkSync HR Solutions</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════
+             DUPLICATE SET (CLONES FOR SEAMLESS INFINITE LOOP)
+        ══════════════════════════════════════════════════ -->
+        <!-- Clone 1 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic delivered our e-commerce platform ahead of schedule — it exceeded every
+              expectation. The code quality, loading speed, and UI finesse were exceptional. Our online sales increased
+              by 40% within the first month of launch!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava"><img src="./images/aeravon.jpeg" alt="Abhishek Rajput"></div>
+            <div class="ava-info">
+              <h5>Abhishek Rajput</h5>
+              <span>Founder &amp; CEO</span>
+              <small>Aervon.com • E-Commerce</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 2 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Their technical expertise and professionalism are truly top-notch. They built our
+              cross-platform mobile app from scratch in just 8 weeks. Communication was smooth throughout, and
+              post-launch support has been outstanding.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #FF007A, #8A2BE2);">PM</div>
+            <div class="ava-info">
+              <h5>Priya Mehta</h5>
+              <span>Founder</span>
+              <small>Choudhary Enterprises • D2C</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 3 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic's AI integration automated 65% of our manual support and document workflows.
+              Their SaaS cloud architecture is rock-solid and effortlessly scalable. A development partner that
+              genuinely understands business goals.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #8A2BE2, #4F46E5);">RS</div>
+            <div class="ava-info">
+              <h5>Rahul Sharma</h5>
+              <span>CTO</span>
+              <small>DataVault Technologies • SaaS</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 4 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Working with DevSotic was seamless. They redesigned our entire learning management
+              system with real-time test analytics and video streaming. Student engagement and retention skyrocketed by
+              75%!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #FF007A, #FF7A00);">AD</div>
+            <div class="ava-info">
+              <h5>Ananya Deshmukh</h5>
+              <span>Co-Founder &amp; VP</span>
+              <small>EduSphere Global • EdTech</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 5 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">From automated lead routing to multi-tier WhatsApp triggers, DevSotic built a custom
+              enterprise CRM that streamlined our sales pipeline. Their engineering team is exceptionally disciplined
+              and delivers on time.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #0EA5E9, #4F46E5);">VS</div>
+            <div class="ava-info">
+              <h5>Vikramaditya Singhania</h5>
+              <span>Managing Director</span>
+              <small>Zenith Real Estate &amp; Capital</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 6 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic engineered our HIPAA-compliant telemedicine web and mobile app with encrypted
+              video calls and digital prescriptions. Zero downtime, robust data privacy, and a stunning, easy-to-use
+              patient interface.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #10B981, #00F2FE);">SP</div>
+            <div class="ava-info">
+              <h5>Sneha Patel</h5>
+              <span>Head of Operations</span>
+              <small>HealthNest Telemedicine</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 7 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Security and sub-second transaction latency were our prime requirements. DevSotic
+              architected our fintech payment gateway flawlessly. Their mastery over Node.js microservices and banking
+              APIs is world-class.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #6366F1, #A855F7);">DM</div>
+            <div class="ava-info">
+              <h5>David Miller</h5>
+              <span>Product Director</span>
+              <small>FinNova Payments Ltd (UK)</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 8 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Live GPS tracking, automated driver allocation, and predictive delivery windows —
+              DevSotic built our entire supply chain engine with pinpoint accuracy. It saved our operational team
+              hundreds of manual hours every week.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #EC4899, #EF4444);">RV</div>
+            <div class="ava-info">
+              <h5>Rohan Verma</h5>
+              <span>Co-Founder &amp; COO</span>
+              <small>QuickCart Logistics</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 9 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Our D2C web store feels like a luxury Parisian brand! Blazing fast page loads,
+              frictionless one-click checkout, and high-converting animations. DevSotic translated our exact brand
+              identity into digital perfection.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #D946EF, #8B5CF6);">KK</div>
+            <div class="ava-info">
+              <h5>Kavita Krishnan</h5>
+              <span>Creative Director</span>
+              <small>LuxeAura Fashion • D2C</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 10 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic migrated our entire legacy infrastructure to automated Kubernetes clusters on
+              AWS without a single second of downtime. Our monthly server bills decreased by 35% while performance
+              tripled.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #06B6D4, #3B82F6);">AJ</div>
+            <div class="ava-info">
+              <h5>Amitabh Joshi</h5>
+              <span>VP Infrastructure</span>
+              <small>CloudCore Global Networks</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 11 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Building technology for rural connectivity is uniquely tough, but DevSotic created an
+              offline-first PWA that functions reliably even on slow 2G networks. Their empathy and technical clarity
+              are outstanding.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #059669, #14B8A6);">NK</div>
+            <div class="ava-info">
+              <h5>Neha Kulkarni</h5>
+              <span>Founder</span>
+              <small>AgriConnect Smart Farming</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 12 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic integrated custom LLM agents, vector embeddings, and real-time semantic search
+              into our enterprise portal. Their code is exceptionally clean, modular, and future-proof. Top
+              recommendation for AI engineering.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #8B5CF6, #3B82F6);">MV</div>
+            <div class="ava-info">
+              <h5>Marcus Vance</h5>
+              <span>CTO</span>
+              <small>NexaLogic AI (California, USA)</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 13 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Automated test report delivery over WhatsApp, patient self-scheduling, and unified
+              billing across 12 branch clinics. DevSotic delivered a comprehensive software system that removed all our
+              operational bottlenecks.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #F43F5E, #FB7185);">PA</div>
+            <div class="ava-info">
+              <h5>Pooja Agarwal</h5>
+              <span>Executive Director</span>
+              <small>CarePlus Diagnostics Network</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 14 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">Handled 50,000+ simultaneous users during our nationwide concert ticket drop without a
+              hiccup. The high-concurrency Redis caching and load balancing implemented by DevSotic was phenomenal!</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #F97316, #EC4899);">SM</div>
+            <div class="ava-info">
+              <h5>Siddharth Malhotra</h5>
+              <span>Founder &amp; CEO</span>
+              <small>EventPulse Entertainment</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clone 15 -->
+        <div class="test-card" aria-hidden="true">
+          <div>
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <div class="quote-icon">“</div>
+            <p class="test-txt">DevSotic designed and deployed our full-featured HRMS with automated payroll compliance,
+              biometric time-tracking, and employee self-service. The team is proactive, transparent, and always
+              delivers beyond promise.</p>
+          </div>
+          <div class="test-auth">
+            <div class="ava" style="background: linear-gradient(135deg, #3B82F6, #8B5CF6);">TS</div>
+            <div class="ava-info">
+              <h5>Tanvi Saxena</h5>
+              <span>Head of Product</span>
+              <small>WorkSync HR Solutions</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     CTA BANNER (Let's Build Your Next Digital Masterpiece Together)
+═══════════════════════════════════ -->
+  <section id="cta-section" style="padding: 4rem 1.5rem 6rem;">
+    <div class="wrap">
+      <div style="
+        background: linear-gradient(135deg, #FF007A 0%, #8A2BE2 52%, #4F46E5 100%);
+        border-radius: 28px;
+        padding: 4.5rem 2.5rem;
+        text-align: center;
+        color: #ffffff;
+        box-shadow: 0 25px 60px rgba(138, 43, 226, 0.38), 0 0 50px rgba(255, 0, 122, 0.22);
+        position: relative;
+        overflow: hidden;
+      " data-aos="zoom-in">
+
+        <!-- Top Small Pill Badge -->
+        <div style="
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(255, 255, 255, 0.18);
+          border: 1px solid rgba(255, 255, 255, 0.35);
+          border-radius: 50px;
+          padding: 6px 20px;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin-bottom: 1.5rem;
+          text-transform: uppercase;
+          color: #ffffff;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        ">
+          <i class="fas fa-sparkles"></i> Start a Conversation
+        </div>
+
+        <!-- Main Headline -->
+        <h2 style="
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: clamp(2rem, 3.8vw, 3.2rem);
+          font-weight: 800;
+          line-height: 1.2;
+          margin-bottom: 1.2rem;
+          color: #ffffff;
+          letter-spacing: -0.5px;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+        ">
+          Let's Build Your Next Digital<br>Masterpiece Together
+        </h2>
+
+        <!-- Subtitle (Bright White High Contrast) -->
+        <p style="
+          color: #ffffff !important;
+          font-size: 1.05rem;
+          max-width: 680px;
+          margin: 0 auto 2.5rem;
+          opacity: 0.98;
+          line-height: 1.75;
+          font-weight: 400;
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        ">
+          Schedule a complimentary technical consultation with our team and receive an actionable architecture &amp;
+          project estimate within 24 hours.
+        </p>
+
+        <!-- Buttons Row -->
+        <div style="display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;">
+          <a href="contact.html" style="
+            background: #ffffff;
+            color: #4F46E5;
+            padding: 1rem 2.4rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+            text-decoration: none;
+          " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 14px 35px rgba(0,0,0,0.3)';"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.22)';">
+            <span>Book Free Consultation Now</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+
+          <a href="tel:+918368358298" style="
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff !important;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            padding: 1rem 2.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+            backdrop-filter: blur(8px);
+          " onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.borderColor='#ffffff'; this.style.transform='translateY(-3px)';"
+            onmouseout="this.style.background='rgba(255,255,255,0.14)'; this.style.borderColor='rgba(255,255,255,0.65)'; this.style.transform='translateY(0)';">
+            <i class="fas fa-phone-alt"></i>
+            <span>Call +91 83683 58298</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+
+      <div class="ft-brand">
+        <a href="#home" class="logo" style="margin-bottom:.8rem">
+          <div class="logo-img-wrap">
+            <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+          </div>
+          <div class="logo-text-group">
+            <span class="brand-title">DevSotic</span>
+            <span class="brand-tagline">Ideas → Code → Impact</span>
+          </div>
+        </a>
+        <p>A premium software development company crafting digital products that drive growth and leave a lasting impact
+          on the world.</p>
+        <div class="ft-socials">
+          <a href="https://x.com/DevSotic" class="soc-lnk" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/dev-sotic-b5485a444/" class="soc-lnk" title="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://github.com/RajaWithCode/" class="soc-lnk" title="GitHub"><i class="fab fa-github"></i></a> -->
+          <a href="https://www.instagram.com/devsotic/" class="soc-lnk" title="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918368358298" class="soc-lnk" title="WhatsApp" target="_blank"><i
+              class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Pages</h4>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Pricing Plans</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul class="ft-links">
+          <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#mobile">Mobile Apps</a></li>
+          <li><a href="services.html#uiux">UI/UX Design</a></li>
+          <li><a href="services.html#cloud">Cloud &amp; DevOps</a></li>
+          <li><a href="services.html#ai">AI Solutions</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul class="ft-links">
+          <li><a href="mailto:devsotic@gmail.com"><i class="fas fa-envelope"></i> devsotic@gmail.com</a></li>
+          <li><a href="tel:+918368358298"><i class="fas fa-phone"></i> +91 83683 58298</a></li>
+          <li><a href="https://wa.me/918368358298" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+          </li>
+          <li><a href="contact.html"><i class="fas fa-map-marker-alt" style="color:var(--pink);"></i> View Office
+              Location</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="ft-bot">
+      <p>© 2024 DevSotic. All rights reserved. Made with <span style="color:var(--pink)"><i
+            class="ri-poker-hearts-line"></i></span> in India</p>
+      <div class="ft-blinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════
+     FLOATING BUTTONS
+═══════════════════════════════════ -->
+  <a id="whatsappButton" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us!</span>
+  </a>
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+
+  <!-- ═══════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════ -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+
+    const message = "Hello DevSotic team, I would like to discuss a software development project for my business.";
+
+    document.getElementById("whatsappButton").href =
+      "https://wa.me/918368358298?text=" + encodeURIComponent(message);
+
+
+
+    /* ── AOS ── */
+    AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic', offset: 55 });
+
+    /* ── THEME SWITCHER ── */
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('ds-theme', t);
+      const btnDark = document.getElementById('btnDark');
+      const btnLight = document.getElementById('btnLight');
+      if (btnDark) btnDark.classList.toggle('on', t === 'dark');
+      if (btnLight) btnLight.classList.toggle('on', t === 'light');
+    }
+
+    // Initial theme apply
+    (function () {
+      const saved = localStorage.getItem('ds-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.addEventListener('DOMContentLoaded', () => {
+        const btnDark = document.getElementById('btnDark');
+        const btnLight = document.getElementById('btnLight');
+        if (btnDark) btnDark.classList.toggle('on', saved === 'dark');
+        if (btnLight) btnLight.classList.toggle('on', saved === 'light');
+      });
+    })();
+
+    /* ── NAVBAR SCROLL ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50);
+      document.getElementById('scrollTop').classList.toggle('vis', scrollY > 300);
+
+      /* Active nav link */
+      document.querySelectorAll('section[id]').forEach(sec => {
+        const top = sec.offsetTop - 90, h = sec.offsetHeight, id = sec.id;
+        const lnk = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (lnk) lnk.classList.toggle('active-link', scrollY >= top && scrollY < top + h);
+      });
+    }); /* ── MOBILE MENU ── */
+    function toggleMob() {
+      const menu = document.getElementById('mob-menu'); const ham = document.getElementById('ham');
+      const open = menu.classList.toggle('open'); const sp = ham.querySelectorAll('span'); sp[0].style.transform = open
+        ? 'rotate(45deg) translate(5px,5px)' : ''; sp[1].style.opacity = open ? '0' : ''; sp[2].style.transform = open
+          ? 'rotate(-45deg) translate(5px,-5px)' : '';
+    } document.addEventListener('click', e => {
+      const m = document.getElementById('mob-menu');
+      const h = document.getElementById('ham');
+      if (!m.contains(e.target) && !h.contains(e.target) && m.classList.contains('open')) toggleMob();
+    });
+
+    /* ── PORTFOLIO FILTER ── */
+    document.querySelectorAll('.flt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+      });
+    });
+
+    /* ── TYPED TEXT ── */
+    const words = ['Software', 'Web Apps', 'Mobile Apps', 'AI Solutions', 'Digital Dreams', 'SaaS Products'];
+    let wi = 0, ci = 0, del = false;
+    const el = document.getElementById('typed');
+    function type() {
+      const w = words[wi];
+      el.textContent = del ? w.slice(0, --ci) : w.slice(0, ++ci);
+      let ms = del ? 55 : 95;
+      if (!del && ci === w.length) { ms = 2200; del = true; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; ms = 380; }
+      setTimeout(type, ms);
+    }
+    setTimeout(type, 900);
+
+    /* ── COUNTER ── */
+    function runCounter(el) {
+      const target = +el.dataset.t, dur = 1800, start = Date.now();
+      (function tick() {
+        const prog = Math.min((Date.now() - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(ease * target) + '+';
+        if (prog < 1) requestAnimationFrame(tick); else el.textContent = target + '+';
+      })();
+    } const cObs = new
+      IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); cObs.unobserve(e.target); } });
+      }, { threshold: .5 });
+    document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+
+    /* ── PARTICLE CANVAS ── */
+    const cvs = document.getElementById('sparks');
+    const ctx = cvs.getContext('2d');
+    function resize() { cvs.width = innerWidth; cvs.height = innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+
+    const pts = Array.from({ length: 55 }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - .5) * .45,
+      vy: (Math.random() - .5) * .45,
+      r: Math.random() * 1.8 + .4,
+      a: Math.random() * .4 + .1
+    }));
+
+    (function draw() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      pts.forEach(p => {
+        p.x = (p.x + p.vx + cvs.width) % cvs.width;
+        p.y = (p.y + p.vy + cvs.height) % cvs.height;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,0,128,${p.a})`;
+        ctx.fill();
+      });
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x,
+        dy = pts[i].y - pts[j].y; const d = Math.hypot(dx, dy); if (d < 105) {
+          ctx.beginPath(); ctx.moveTo(pts[i].x,
+            pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.strokeStyle = `rgba(123,47,190,${.13 * (1 - d / 105)})`;
+          ctx.lineWidth = .5; ctx.stroke();
+        }
+      } requestAnimationFrame(draw);
+    })(); </script>
+
+</body>
+
+</html>

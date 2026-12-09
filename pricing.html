@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Plans — DevSotic | Transparent Software Development</title>
+  <meta name="description" content="Clear, transparent, and flexible pricing plans for startups, growth businesses, and enterprises by DevSotic. No hidden costs.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/favicon.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Pricing Grid Styles */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+      margin-top: 2rem;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.35s ease;
+      box-shadow: 0 12px 35px var(--shadow);
+    }
+    .pricing-card:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 22px 55px rgba(255,0,122,0.18);
+    }
+
+    /* Popular Highlighted Card */
+    .pricing-card.popular {
+      border: 2px solid var(--pink);
+      background: linear-gradient(180deg, var(--card) 0%, rgba(255,0,122,0.03) 100%);
+      transform: scale(1.02);
+    }
+    .pricing-card.popular:hover {
+      transform: scale(1.02) translateY(-9px);
+    }
+    .popular-pill {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 16px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(255,0,122,0.4);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.6rem;
+    }
+    .plan-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+      min-height: 48px;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-currency {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .price-period {
+      font-size: 0.84rem;
+      color: var(--text3);
+      font-weight: 500;
+    }
+
+    .plan-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 2.2rem;
+      flex: 1;
+    }
+    .plan-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .plan-feature-item i {
+      color: var(--pink);
+      font-size: 0.88rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .plan-feature-item.disabled {
+      color: var(--text3);
+      opacity: 0.55;
+    }
+    .plan-feature-item.disabled i {
+      color: var(--text3);
+    }
+
+    .btn-plan {
+      width: 100%;
+      text-align: center;
+      padding: 0.9rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    /* Comparison Table */
+    .compare-section {
+      margin-top: 5rem;
+    }
+    .table-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow-x: auto;
+      box-shadow: 0 16px 45px var(--shadow);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 650px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 1.2rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .compare-table th {
+      background: var(--card2);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { font-weight: 600; color: var(--text); }
+    .table-check { color: #28C840; font-size: 1rem; }
+    .table-dash { color: var(--text3); }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .faq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      transition: all 0.3s;
+    }
+    .faq-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-4px);
+    }
+    .faq-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .faq-card p {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1024px) {
+      .pricing-card.popular { transform: none; }
+      .pricing-card.popular:hover { transform: translateY(-9px); }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .pricing-card {
+        padding: 2rem 1.4rem;
+        border-radius: 20px;
+      }
+      .compare-section {
+        margin-top: 3.5rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .pricing-card {
+        padding: 1.8rem 1.15rem;
+      }
+      .price-amount {
+        font-size: 2.2rem;
+      }
+      .plan-name {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-wrap">
+
+    <a href="index.html" class="logo">
+      <div class="logo-img-wrap">
+        <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+      </div>
+      <div class="logo-text-group">
+        <span class="brand-title">DevSotic</span>
+        <span class="brand-tagline">Ideas → Code → Impact</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li class="has-drop">
+        <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size:.65rem"></i></a>
+        <ul class="drop-menu">
+          <li><a href="services.html#web"><i class="fas fa-globe"></i>Web Development</a></li>
+          <li><a href="services.html#mobile"><i class="fas fa-mobile-alt"></i>Mobile Apps</a></li>
+          <li><a href="services.html#uiux"><i class="fas fa-palette"></i>UI/UX Design</a></li>
+          <li><a href="services.html#cloud"><i class="fas fa-cloud"></i>Cloud &amp; DevOps</a></li>
+          <li><a href="services.html#ai"><i class="fas fa-robot"></i>AI &amp; ML Solutions</a></li>
+          <li><a href="services.html#security"><i class="fas fa-shield-alt"></i>Cybersecurity</a></li>
+        </ul>
+      </li>
+      <li><a href="pricing.html" class="active-link">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="theme-pill">
+        <button class="th-btn on" id="btnDark"  onclick="setTheme('dark')"  title="Dark Mode"><i class="fas fa-moon"></i></button>
+        <button class="th-btn"    id="btnLight" onclick="setTheme('light')" title="Light Mode"><i class="fas fa-sun"></i></button>
+      </div>
+
+      <a href="contact.html" class="btn-nav">Get Free Quote <i class="fas fa-arrow-right"></i></a>
+
+      <div class="hamburger" id="ham" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mob-menu">
+  <ul class="mob-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html" class="active-link">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="mob-cta">Start Your Project →</a></li>
+  </ul>
+</div>
+
+<main>
+  <!-- ═══════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════ -->
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-badge" data-aos="fade-up"><i class="fas fa-tags"></i> Transparent Pricing</div>
+      <h1 class="page-title" data-aos="fade-up" data-aos-delay="100">
+        Predictable Investment, <span class="grad">Maximized ROI</span>
+      </h1>
+      <p class="page-desc" data-aos="fade-up" data-aos-delay="200">
+        No hidden surprises or technical debt traps. Choose a transparent plan tailored to your project stage, or get a fully customized scope proposal.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       PRICING TIERS
+  ═══════════════════════════════════ -->
+  <section>
+    <div class="wrap">
+      <div class="pricing-grid">
+
+        <!-- Plan 1: Starter / MVP -->
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+          <span class="plan-badge">Startup Launchpad</span>
+          <h3 class="plan-name">Starter MVP</h3>
+          <p class="plan-desc">Perfect for early-stage founders looking to validate an idea rapidly with a production-ready MVP.</p>
+          
+          <div class="price-wrap">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">39,999</span>
+            <span class="price-period">/ project starting</span>
+          </div>
+
+          <div class="plan-features-list">
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Custom Responsive Web / Landing App</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Modern UI/UX (Clean Figma Design)</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Contact Form + WhatsApp Lead Capture</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Essential SEO &amp; Speed Optimization</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Free Domain &amp; SSL Setup Assistance</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> 1 Month Post-Launch Bug Fix Support</div>
+            <div class="plan-feature-item disabled"><i class="fas fa-times"></i> Native Mobile Application</div>
+            <div class="plan-feature-item disabled"><i class="fas fa-times"></i> AI / Custom LLM Integrations</div>
+          </div>
+
+          <a href="contact.html?plan=starter" class="btn-plan btn-ghost">Select Starter</a>
+        </div>
+
+        <!-- Plan 2: Professional (Popular) -->
+        <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+          <div class="popular-pill">Most Popular</div>
+          <span class="plan-badge">Growth &amp; Scale</span>
+          <h3 class="plan-name">Business Pro</h3>
+          <p class="plan-desc">For growing businesses needing a custom web application, admin panel, or cross-platform mobile app.</p>
+          
+          <div class="price-wrap">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">79,999</span>
+            <span class="price-period">/ project starting</span>
+          </div>
+
+          <div class="plan-features-list">
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Full-Stack Web App (React / Next.js / Node)</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Custom Admin Dashboard &amp; Role Access</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Database Architecture (PostgreSQL / MongoDB)</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Payment Gateway &amp; SMS/Email Integrations</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Cross-Platform Mobile App (Flutter or PWA)</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Automated CI/CD Deployment Pipeline</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> 3 Months Priority Technical Support</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> 100% Complete Source Code Ownership</div>
+          </div>
+
+          <a href="contact.html?plan=business" class="btn-plan btn-primary">Start Business Pro</a>
+        </div>
+
+        <!-- Plan 3: Enterprise -->
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+          <span class="plan-badge">Enterprise Grade</span>
+          <h3 class="plan-name">Enterprise Custom</h3>
+          <p class="plan-desc">Bespoke software architecture, multi-tenant SaaS products, AI models, and dedicated engineering squads.</p>
+          
+          <div class="price-wrap">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">1,00,000+</span>
+            <span class="price-period">/ custom scope</span>
+          </div>
+
+          <div class="plan-features-list">
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Microservices Architecture &amp; High Concurrency</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Native iOS &amp; Android Apps (Swift / Kotlin / Flutter)</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Custom AI/ML Workflows &amp; Private LLM Agents</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> AWS / GCP Multi-Region Cloud Infrastructure</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Enterprise Penetration Testing &amp; Security Audits</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Dedicated Engineering Squad &amp; Project Manager</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> SLA-Backed 24/7 Priority Support &amp; Maintenance</div>
+            <div class="plan-feature-item"><i class="fas fa-check"></i> Rigorous Legal NDA &amp; Intellectual Property Transfer</div>
+          </div>
+
+          <a href="contact.html?plan=enterprise" class="btn-plan btn-ghost">Talk to Enterprise Architect</a>
+        </div>
+
+      </div>
+
+      <!-- Feature Comparison Table -->
+      <div class="compare-section" data-aos="fade-up">
+        <div class="s-hdr">
+          <div class="s-badge"><i class="fas fa-table"></i> Detailed Comparison</div>
+          <h2 class="s-title">Plan Comparison at a <span class="grad">Glance</span></h2>
+        </div>
+
+        <div class="table-container">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Deliverables &amp; Features</th>
+                <th>Starter MVP</th>
+                <th>Business Pro</th>
+                <th>Enterprise Custom</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Delivery Timeline</td>
+                <td>10 – 14 Days</td>
+                <td>3 – 6 Weeks</td>
+                <td>Agile Sprints (Custom)</td>
+              </tr>
+              <tr>
+                <td>UI/UX Design</td>
+                <td>Custom Responsive UI</td>
+                <td>Advanced Figma System</td>
+                <td>Bespoke Design Language</td>
+              </tr>
+              <tr>
+                <td>Mobile App Support</td>
+                <td><span class="table-dash">—</span></td>
+                <td>Cross-Platform (Flutter)</td>
+                <td>Native iOS &amp; Android</td>
+              </tr>
+              <tr>
+                <td>Backend &amp; Database</td>
+                <td>Serverless API</td>
+                <td>Node / Laravel + DB</td>
+                <td>Distributed Microservices</td>
+              </tr>
+              <tr>
+                <td>AI &amp; Automation</td>
+                <td><span class="table-dash">—</span></td>
+                <td>Optional Add-on</td>
+                <td><i class="fas fa-check table-check"></i> Included Full Custom</td>
+              </tr>
+              <tr>
+                <td>Cloud DevOps (AWS/GCP)</td>
+                <td>Basic Vercel/Netlify</td>
+                <td>Containerized Docker</td>
+                <td>Kubernetes / Multi-Region</td>
+              </tr>
+              <tr>
+                <td>Source Code Ownership</td>
+                <td><i class="fas fa-check table-check"></i> 100%</td>
+                <td><i class="fas fa-check table-check"></i> 100%</td>
+                <td><i class="fas fa-check table-check"></i> 100%</td>
+              </tr>
+              <tr>
+                <td>Warranty &amp; Maintenance</td>
+                <td>30 Days</td>
+                <td>90 Days</td>
+                <td>Dedicated Annual SLA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div style="margin-top: 5rem;" data-aos="fade-up">
+        <div class="s-hdr">
+          <div class="s-badge"><i class="fas fa-question-circle"></i> Got Questions?</div>
+          <h2 class="s-title">Frequently Asked <span class="grad">Questions</span></h2>
+          <p class="s-sub">Everything you need to know about our billing, milestones, and development process.</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h4>What is your payment structure?</h4>
+            <p>We work on transparent milestone-based billing: typically 40% initial deposit to begin sprint planning, 30% upon mid-stage functional demo, and 30% upon final QA deployment and handover.</p>
+          </div>
+          <div class="faq-card">
+            <h4>Do I own the full intellectual property (IP)?</h4>
+            <p>Yes, absolutely. Once final payment is completed, you own 100% of the repository, assets, backend architecture, and intellectual property with zero royalties or vendor lock-in.</p>
+          </div>
+          <div class="faq-card">
+            <h4>Can we customize a plan for unique requirements?</h4>
+            <p>Of course! Most software projects have unique technical nuances. Contact us with your specifications, and we will formulate a tailor-made proposal within 24 hours.</p>
+          </div>
+          <div class="faq-card">
+            <h4>What happens after the project launches?</h4>
+            <p>Every plan comes with inclusive warranty support for any bugs or minor tweaks. We also offer affordable monthly DevOps and feature expansion retainers.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="ft-brand">
+      <a href="index.html" class="logo" style="margin-bottom:.8rem">
+        <div class="logo-img-wrap">
+          <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-title">DevSotic</span>
+          <span class="brand-tagline">Ideas → Code → Impact</span>
+        </div>
+      </a>
+      <p>A premium software development company crafting digital products that drive growth and leave a lasting impact on the world.</p>
+      <div class="ft-socials">
+        <a href="https://x.com/DevSotic" class="soc-lnk" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/dev-sotic-b5485a444/" class="soc-lnk" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://github.com/RajaWithCode/" class="soc-lnk" title="GitHub"><i class="fab fa-github"></i></a> -->
+          <a href="https://www.instagram.com/devsotic/" class="soc-lnk" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/918368358298" class="soc-lnk" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="ft-col">
+      <h4>Pages</h4>
+      <ul class="ft-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="pricing.html">Pricing Plans</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul class="ft-links">
+        <li><a href="services.html#web">Web Development</a></li>
+        <li><a href="services.html#mobile">Mobile Apps</a></li>
+        <li><a href="services.html#uiux">UI/UX Design</a></li>
+        <li><a href="services.html#cloud">Cloud &amp; DevOps</a></li>
+        <li><a href="services.html#ai">AI Solutions</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <ul class="ft-links">
+        <li><a href="mailto:devsotic@gmail.com"><i class="fas fa-envelope"></i> devsotic@gmail.com</a></li>
+        <li><a href="tel:+918368358298"><i class="fas fa-phone"></i> +91 83683 58298</a></li>
+        <li><a href="https://wa.me/918368358298" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a></li>
+        <li style="display:flex;align-items:flex-start;gap:6px;color:var(--text3);font-size:.82rem;margin-top:.3rem">
+          <i class="fas fa-map-marker-alt" style="color:var(--pink);margin-top:2px"></i>
+          New Delhi, India &amp; Remote
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ft-bot">
+    <p>© 2024 DevSotic. All rights reserved. Made with <span style="color:var(--pink)"><i class="ri-poker-hearts-line"></i></span> for innovators</p>
+    <div class="ft-blinks">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="contact.html">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp & Back to top -->
+<a id="whatsappButton" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us!</span>
+</a>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

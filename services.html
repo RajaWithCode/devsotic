@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — DevSotic | End-to-End Software Solutions</title>
+  <meta name="description"
+    content="Explore DevSotic's full suite of software development services: Web apps, Mobile iOS/Android, UI/UX, Cloud & DevOps, AI integrations, and Cybersecurity.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/favicon.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Services Deep-Dive Section */
+    .service-detail-block {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-detail-block:last-child {
+      border-bottom: none;
+    }
+
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .service-detail-grid.reverse {
+      grid-template-columns: 1fr 1.1fr;
+    }
+
+    .service-detail-grid.reverse .service-content {
+      order: 2;
+    }
+
+    .service-detail-grid.reverse .service-visual-box {
+      order: 1;
+    }
+
+    .service-icon-large {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 0, 122, 0.09);
+      border: 1px solid rgba(255, 0, 122, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: var(--pink);
+      margin-bottom: 1.2rem;
+    }
+
+    .service-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-content p {
+      font-size: 0.96rem;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .service-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .service-feature-item i {
+      color: var(--pink);
+      font-size: 0.85rem;
+    }
+
+    .tech-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tech-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--pink);
+    }
+
+    /* Visual Box */
+    .service-visual-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      position: relative;
+      box-shadow: 0 20px 50px var(--shadow);
+      overflow: hidden;
+    }
+
+    .service-visual-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: var(--gradient);
+      opacity: 0.1;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .visual-header span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .metric-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--pink);
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text3);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* CTA Section */
+    .cta-banner {
+      background: linear-gradient(135deg, #FF007A 0%, #8A2BE2 52%, #4F46E5 100%);
+      border-radius: 28px;
+      padding: 3.8rem 2.5rem;
+      text-align: center;
+      color: #ffffff !important;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(138, 43, 226, 0.35), 0 0 40px rgba(255, 0, 122, 0.2);
+    }
+
+    .cta-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .cta-banner p {
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 2.1rem;
+      opacity: 0.98;
+      line-height: 1.75;
+      color: #ffffff !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-white {
+      background: #ffffff !important;
+      color: #4F46E5 !important;
+      padding: 0.95rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-white:hover {
+      color: #FF007A !important;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 1024px) {
+
+      .service-detail-grid,
+      .service-detail-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .service-detail-grid.reverse .service-content {
+        order: 1;
+      }
+
+      .service-detail-grid.reverse .service-visual-box {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .service-detail-block {
+        padding: 3rem 0;
+      }
+
+      .service-content h3 {
+        font-size: 1.6rem;
+      }
+
+      .service-detail-grid {
+        gap: 2rem;
+      }
+
+      .service-visual-box {
+        padding: 1.5rem;
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-detail-block {
+        padding: 2.5rem 0;
+      }
+
+      .service-content h3 {
+        font-size: 1.35rem;
+      }
+
+      .service-icon-large {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+      }
+
+      .service-visual-box {
+        padding: 1.2rem;
+      }
+
+      .tech-pill {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-wrap">
+
+      <a href="index.html" class="logo">
+        <div class="logo-img-wrap">
+          <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-title">DevSotic</span>
+          <span class="brand-tagline">Ideas → Code → Impact</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="has-drop">
+          <a href="services.html" class="active-link">Services <i class="fas fa-chevron-down"
+              style="font-size:.65rem"></i></a>
+          <ul class="drop-menu">
+            <li><a href="#web"><i class="fas fa-globe"></i>Web Development</a></li>
+            <li><a href="#mobile"><i class="fas fa-mobile-alt"></i>Mobile Apps</a></li>
+            <li><a href="#uiux"><i class="fas fa-palette"></i>UI/UX Design</a></li>
+            <li><a href="#cloud"><i class="fas fa-cloud"></i>Cloud &amp; DevOps</a></li>
+            <li><a href="#ai"><i class="fas fa-robot"></i>AI &amp; ML Solutions</a></li>
+            <li><a href="#security"><i class="fas fa-shield-alt"></i>Cybersecurity</a></li>
+          </ul>
+        </li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="theme-pill">
+          <button class="th-btn on" id="btnDark" onclick="setTheme('dark')" title="Dark Mode"><i
+              class="fas fa-moon"></i></button>
+          <button class="th-btn" id="btnLight" onclick="setTheme('light')" title="Light Mode"><i
+              class="fas fa-sun"></i></button>
+        </div>
+
+        <a href="contact.html" class="btn-nav">Get Free Quote <i class="fas fa-arrow-right"></i></a>
+
+        <div class="hamburger" id="ham" onclick="toggleMob()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mob-menu">
+    <ul class="mob-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html" class="active-link">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="mob-cta">Start Your Project →</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ═══════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="page-badge" data-aos="fade-up"><i class="fas fa-code-branch"></i> Engineering Services</div>
+        <h1 class="page-title" data-aos="fade-up" data-aos-delay="100">
+          Engineered for Speed, Built to <span class="grad">Scale</span>
+        </h1>
+        <p class="page-desc" data-aos="fade-up" data-aos-delay="200">
+          From bespoke web applications and native mobile experiences to intelligent AI systems and rock-solid cloud
+          infrastructure — we engineer software that turns heads.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SERVICE 1: WEB DEVELOPMENT
+  ═══════════════════════════════════ -->
+    <section id="web" class="service-detail-block">
+      <div class="wrap">
+        <div class="service-detail-grid">
+          <div class="service-content" data-aos="fade-right">
+            <div class="service-icon-large"><i class="fas fa-globe"></i></div>
+            <h3>Custom Web Application Development</h3>
+            <p>
+              We build high-performance web platforms that are fast, accessible, and responsive. From complex SaaS
+              products and customer portals to enterprise web systems, our frontend and backend engineers deliver clean,
+              maintainable architecture.
+            </p>
+            <div class="service-feature-list">
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Single Page Applications (SPA) &amp;
+                SSR with Next.js</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Scalable Microservices &amp; RESTful
+                / GraphQL APIs</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> High Conversion E-Commerce
+                Architectures</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> 100/100 Lighthouse Performance &amp;
+                SEO Optimization</div>
+            </div>
+            <div class="tech-pill-row">
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">Next.js</span>
+              <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Laravel</span>
+              <span class="tech-pill">TailwindCSS</span>
+            </div>
+            <a href="contact.html" class="btn-primary">Build a Web App <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-visual-box" data-aos="fade-left">
+            <div class="visual-header">
+              <span>Engineering Metrics</span>
+              <i class="fas fa-chart-line" style="color:var(--pink);"></i>
+            </div>
+            <div class="feature-metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">&lt; 0.8s</div>
+                <div class="metric-label">Avg. Page Load Time</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">99.9%</div>
+                <div class="metric-label">Uptime Reliability</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Responsive Design</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">SEO+</div>
+                <div class="metric-label">Google Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SERVICE 2: MOBILE APPS
+  ═══════════════════════════════════ -->
+    <section id="mobile" class="service-detail-block" style="background:var(--bg2);">
+      <div class="wrap">
+        <div class="service-detail-grid reverse">
+          <div class="service-content" data-aos="fade-left">
+            <div class="service-icon-large"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Native &amp; Cross-Platform Mobile Apps</h3>
+            <p>
+              Capture your mobile audience with blazing-fast applications on iOS and Android. Using Flutter and React
+              Native alongside native Swift and Kotlin, we deliver fluid 60FPS animations, offline caching, and
+              intuitive touch interactions.
+            </p>
+            <div class="service-feature-list">
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Single Codebase Cross-Platform (iOS
+                &amp; Android)</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Real-time Push Notifications &amp;
+                In-App Messaging</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Secure Payment Gateway &amp;
+                Biometric Auth</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Complete App Store &amp; Google Play
+                Store Publishing</div>
+            </div>
+            <div class="tech-pill-row">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">React Native</span>
+              <span class="tech-pill">Kotlin</span>
+              <span class="tech-pill">Swift</span>
+              <span class="tech-pill">Firebase</span>
+            </div>
+            <a href="contact.html" class="btn-primary">Build a Mobile App <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-visual-box" data-aos="fade-right">
+            <div class="visual-header">
+              <span>Mobile Performance</span>
+              <i class="fas fa-mobile" style="color:var(--pink);"></i>
+            </div>
+            <div class="feature-metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">60 FPS</div>
+                <div class="metric-label">Smooth UI Animation</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">2-in-1</div>
+                <div class="metric-label">iOS + Android Target</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">4.8★</div>
+                <div class="metric-label">Average App Rating</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Offline</div>
+                <div class="metric-label">Data Sync Supported</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SERVICE 3: UI/UX DESIGN
+  ═══════════════════════════════════ -->
+    <section id="uiux" class="service-detail-block">
+      <div class="wrap">
+        <div class="service-detail-grid">
+          <div class="service-content" data-aos="fade-right">
+            <div class="service-icon-large"><i class="fas fa-palette"></i></div>
+            <h3>UI/UX Product Design &amp; Prototyping</h3>
+            <p>
+              Beauty meets utility. We design software interfaces that users genuinely love navigating. Through in-depth
+              user research, wireframing, interactive Figma prototypes, and comprehensive design systems, we craft
+              delightful digital experiences.
+            </p>
+            <div class="service-feature-list">
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> User Journey Mapping &amp;
+                Information Architecture</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> High-Fidelity Interactive Figma
+                Prototypes</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Comprehensive Scalable Component
+                Design Systems</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Usability Testing &amp; Conversion
+                Optimization</div>
+            </div>
+            <div class="tech-pill-row">
+              <span class="tech-pill">Figma</span>
+              <span class="tech-pill">Design Systems</span>
+              <span class="tech-pill">Wireframing</span>
+              <span class="tech-pill">User Personas</span>
+            </div>
+            <a href="contact.html" class="btn-primary">Request a Design Audit <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-visual-box" data-aos="fade-left">
+            <div class="visual-header">
+              <span>UX Quality Benchmarks</span>
+              <i class="fas fa-magic" style="color:var(--pink);"></i>
+            </div>
+            <div class="feature-metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">+45%</div>
+                <div class="metric-label">Conversion Uplift</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">WCAG</div>
+                <div class="metric-label">Accessibility Standard</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Pixel Precision</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Dark/Light</div>
+                <div class="metric-label">Dual Mode Systems</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SERVICE 4: CLOUD & DEVOPS
+  ═══════════════════════════════════ -->
+    <section id="cloud" class="service-detail-block" style="background:var(--bg2);">
+      <div class="wrap">
+        <div class="service-detail-grid reverse">
+          <div class="service-content" data-aos="fade-left">
+            <div class="service-icon-large"><i class="fas fa-cloud"></i></div>
+            <h3>Cloud Architecture &amp; DevOps Automation</h3>
+            <p>
+              Eliminate server downtime, speed up deployment cycles, and scale seamlessly with traffic spikes. We build
+              resilient cloud infrastructure with automated CI/CD pipelines, containerization, and 24/7 monitoring.
+            </p>
+            <div class="service-feature-list">
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> AWS, Google Cloud &amp; Azure
+                Architecture</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Docker Containerization &amp;
+                Kubernetes Orchestration</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Automated CI/CD (GitHub Actions,
+                GitLab, Jenkins)</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Serverless Microservices &amp;
+                Infrastructure as Code (Terraform)</div>
+            </div>
+            <div class="tech-pill-row">
+              <span class="tech-pill">AWS</span>
+              <span class="tech-pill">Docker</span>
+              <span class="tech-pill">Kubernetes</span>
+              <span class="tech-pill">Terraform</span>
+              <span class="tech-pill">Linux</span>
+            </div>
+            <a href="contact.html" class="btn-primary">Optimize Cloud Infrastructure <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-visual-box" data-aos="fade-right">
+            <div class="visual-header">
+              <span>Infrastructure Reliability</span>
+              <i class="fas fa-server" style="color:var(--pink);"></i>
+            </div>
+            <div class="feature-metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">99.99%</div>
+                <div class="metric-label">Cloud Availability</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Zero</div>
+                <div class="metric-label">Downtime Releases</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">-35%</div>
+                <div class="metric-label">Cloud Bill Optimization</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">24/7</div>
+                <div class="metric-label">Automated Health Alerts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════
+       SERVICE 5: AI & MACHINE LEARNING
+  ═══════════════════════════════════ -->
+    <section id="ai" class="service-detail-block">
+      <div class="wrap">
+        <div class="service-detail-grid">
+          <div class="service-content" data-aos="fade-right">
+            <div class="service-icon-large"><i class="fas fa-robot"></i></div>
+            <h3>AI Integrations &amp; Machine Learning</h3>
+            <p>
+              Harness the power of modern artificial intelligence. We build custom conversational AI agents,
+              recommendation engines, automated document processors, and predictive analytics that reduce operational
+              costs and enhance user experience.
+            </p>
+            <div class="service-feature-list">
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Custom LLM &amp; GPT Integrations
+                (OpenAI, Anthropic, Gemini)</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Vector Databases &amp;
+                Retrieval-Augmented Generation (RAG)</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Intelligent Support Chatbots &amp;
+                Workflow Automations</div>
+              <div class="service-feature-item"><i class="fas fa-check-circle"></i> Predictive Analytics &amp; Smart
+                Business Dashboards</div>
+            </div>
+            <div class="tech-pill-row">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">OpenAI / Gemini</span>
+              <span class="tech-pill">LangChain</span>
+              <span class="tech-pill">Pinecone</span>
+              <span class="tech-pill">FastAPI</span>
+            </div>
+            <a href="contact.html" class="btn-primary">Add AI To Your Product <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-visual-box" data-aos="fade-left">
+            <div class="visual-header">
+              <span>AI Capabilities</span>
+              <i class="fas fa-brain" style="color:var(--pink);"></i>
+            </div>
+            <div class="feature-metric-grid">
+              <div class="metric-item">
+                <div class="metric-value">&gt; 65%</div>
+                <div class="metric-label">Manual Effort Saved</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Real-time</div>
+                <div class="metric-label">Intelligent Response</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Private</div>
+                <div class="metric-label">Secure Data Isolation</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">Custom</div>
+                <div class="metric-label">Tailored Training</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section>
+      <div class="wrap">
+        <div class="cta-banner" data-aos="zoom-in">
+          <h2>Ready to Build Your Next Digital Product?</h2>
+          <p>Schedule a free technical discovery call with our engineering team. We'll analyze your requirements and
+            outline a concrete roadmap.</p>
+          <a href="contact.html" class="btn-white">Book Free Consultation <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo" style="margin-bottom:.8rem">
+          <div class="logo-img-wrap">
+            <img src="./images/logo.jpg" alt="DevSotic Logo" onerror="this.parentElement.style.display='none';">
+          </div>
+          <div class="logo-text-group">
+            <span class="brand-title">DevSotic</span>
+            <span class="brand-tagline">Ideas → Code → Impact</span>
+          </div>
+        </a>
+        <p>A premium software development company crafting digital products that drive growth and leave a lasting impact
+          on the world.</p>
+        <div class="ft-socials">
+          <a href="https://x.com/DevSotic" class="soc-lnk" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/dev-sotic-b5485a444/ " class="soc-lnk" title="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://github.com/RajaWithCode/" class="soc-lnk" title="GitHub"><i class="fab fa-github"></i></a> -->
+          <a href="https://www.instagram.com/devsotic/" class="soc-lnk" title="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918368358298" class="soc-lnk" title="WhatsApp" target="_blank"><i
+              class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Pages</h4>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="pricing.html">Pricing Plans</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul class="ft-links">
+          <li><a href="services.html#web">Web Development</a></li>
+          <li><a href="services.html#mobile">Mobile Apps</a></li>
+          <li><a href="services.html#uiux">UI/UX Design</a></li>
+          <li><a href="services.html#cloud">Cloud &amp; DevOps</a></li>
+          <li><a href="services.html#ai">AI Solutions</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul class="ft-links">
+          <li><a href="mailto:devsotic@gmail.com"><i class="fas fa-envelope"></i> devsotic@gmail.com</a></li>
+          <li><a href="tel:+918368358298"><i class="fas fa-phone"></i> +91 83683 58298</a></li>
+          <li><a href="https://wa.me/918368358298" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:6px;color:var(--text3);font-size:.82rem;margin-top:.3rem">
+            <i class="fas fa-map-marker-alt" style="color:var(--pink);margin-top:2px"></i>
+            New Delhi, India &amp; Remote
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-bot">
+      <p>© 2024 DevSotic. All rights reserved. Made with <span style="color:var(--pink)"><i
+            class="ri-poker-hearts-line"></i></span> for innovators</p>
+      <div class="ft-blinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="contact.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp & Back to top -->
+  <a id="whatsappButton" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us!</span>
+  </a>
+
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
